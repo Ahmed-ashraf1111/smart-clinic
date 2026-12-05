@@ -1,0 +1,150 @@
+﻿@model SmartClinic.Web.ViewModels.DoctorDetailsViewModel
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = Model.FullName;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="sc-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="sc-auth-icon sc-doctor-avatar">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                        {
+                            <img src="@Model.ProfileImageUrl" alt="@Model.FullName" class="sc-doctor-photo" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-person"></i>
+                        }
+                    </div>
+                    <div>
+                        <h3 class="mb-0">@Model.FullName</h3>
+                        <span class="sc-muted-text">@(SharedResource.ResourceManager.GetString("Title_" + Model.Title, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.Title)</span>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <i class="bi bi-heart-pulse me-2 sc-muted-text"></i>@specialty
+                </div>
+                <div class="mb-2">
+                    <i class="bi bi-briefcase me-2 sc-muted-text"></i>@Model.YearsOfExperience @SharedResource.YearsUnit
+                </div>
+                <div class="mb-2">
+                    @if (Model.ReviewsCount > 0)
+                    {
+                        <i class="bi bi-star-fill me-2" style="color: var(--sc-warning);"></i><span dir="ltr">@Model.AverageRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) (@Model.ReviewsCount)</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-star me-2 sc-muted-text"></i><span class="sc-muted-text">@SharedResource.NoReviewsYet</span>
+                    }
+                    
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Bio))
+                {
+                    <hr />
+                    <p class="mb-0">@Model.Bio</p>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end mb-4">
+                @if (User.IsInRole(AppRoles.Patient))
+                {
+                    <a asp-controller="Booking" asp-action="Book" asp-route-id="@Model.Id" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.BookAppointmentTip">
+                        <i class="bi bi-calendar-plus"></i>
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="d-inline-block" data-bs-toggle="tooltip" data-bs-title="@SharedResource.OnlyPatientsCanBook">
+                        <button type="button" class="btn sc-btn-primary sc-icon-btn" disabled>
+                            <i class="bi bi-calendar-plus"></i>
+                        </button>
+                    </span>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Book", "Booking", new { id = Model.Id })" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.LoginToBook">
+                        <i class="bi bi-calendar-plus"></i>
+                    </a>
+                }
+            </div>
+
+            <h5 class="mb-3">@SharedResource.Clinics</h5>
+            @if (Model.Clinics.Count == 0)
+            {
+                <div class="sc-card p-4 text-center mb-4">
+                    <p class="sc-muted-text mb-0">@SharedResource.NoClinicsYet</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-3 mb-4">
+                    @foreach (var c in Model.Clinics)
+                    {
+                        <div class="col-md-6">
+                            <div class="sc-card p-4 h-100">
+                                <h6 class="mb-2">@c.Name</h6>
+                                <div class="mb-2">
+                                    <i class="bi bi-geo-alt me-2 sc-muted-text"></i>@c.Address, @c.City
+                                </div>
+                                @if (!string.IsNullOrEmpty(c.Phone))
+                                {
+                                    <div>
+                                        <i class="bi bi-telephone me-2 sc-muted-text"></i>@c.Phone
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <h5 class="mb-3">@SharedResource.WorkingPeriods</h5>
+            @if (Model.Schedules.Count == 0)
+            {
+                <div class="sc-card p-4 text-center">
+                    <p class="sc-muted-text mb-0">@SharedResource.NoWorkingPeriodsYet</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var s in Model.Schedules)
+                    {
+                        <div class="col-md-6">
+                            <div class="sc-card p-4 h-100">
+                                <h6 class="mb-2">@System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(s.DayOfWeek)</h6>
+                                <div class="mb-2">
+                                    <i class="bi bi-clock me-2 sc-muted-text"></i><span dir="ltr">@s.StartTime.ToString("HH:mm") - @s.EndTime.ToString("HH:mm")</span>
+                                </div>
+                                <div class="mb-2">
+                                    @if (s.ConsultationType == ConsultationType.Online)
+                                    {
+                                        <i class="bi bi-camera-video me-2 sc-muted-text"></i><span>@SharedResource.OnlineConsultation</span>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-hospital me-2 sc-muted-text"></i><span>@s.ClinicName</span>
+                                    }
+                                </div>
+                                <div>
+                                    <i class="bi bi-cash me-2 sc-muted-text"></i><span dir="ltr">@s.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) @SharedResource.CurrencyUnit</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

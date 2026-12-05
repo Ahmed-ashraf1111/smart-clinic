@@ -1,0 +1,80 @@
+﻿@model SmartClinic.Web.ViewModels.DoctorReviewDetailsViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.DoctorReviewsTitle;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <a class="btn sc-btn-outline sc-icon-btn mb-3" asp-controller="DoctorReviews" asp-action="Index" aria-label="@SharedResource.Back" data-bs-toggle="tooltip" title="@SharedResource.Back"><i class="bi bi-arrow-left"></i></a>
+        <div class="sc-card p-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sc-auth-icon sc-doctor-avatar">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" alt="@Model.DoctorName" class="sc-doctor-photo" />
+                    }
+                    else
+                    {
+                        <i class="bi bi-person"></i>
+                    }
+                </div>
+                <div>
+                    <h4 class="mb-0">@Model.DoctorName</h4>
+                    <span class="sc-muted-text">@(isArabic ? Model.SpecialtyNameAr : Model.SpecialtyName)</span>
+                    <div class="mt-1">
+                        @if (Model.ReviewsCount > 0)
+                        {
+                            <i class="bi bi-star-fill me-2" style="color: var(--sc-warning);"></i><span dir="ltr">@Model.AverageRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) (@Model.ReviewsCount)</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-star me-2 sc-muted-text"></i><span class="sc-muted-text">@SharedResource.NoReviewsYet</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Reviews.Count == 0)
+    {
+        <div class="sc-card p-4 text-center">
+            <i class="bi bi-chat-square-text fs-1 sc-muted-text"></i>
+            <p class="sc-muted-text mt-2 mb-0">@SharedResource.DoctorReviewsEmpty</p>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var r in Model.Reviews)
+            {
+                <div class="sc-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="sc-auth-icon sc-doctor-avatar" style="width: 40px; height: 40px; font-size: 1rem;">
+                            @(r.PatientFirstName.Length > 0 ? r.PatientFirstName.Substring(0, 1).ToUpper() : "?")
+                        </div>
+                        <div class="flex-grow-1 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <strong>@r.PatientFirstName</strong>
+                            <div class="d-flex align-items-center gap-3">
+                                <span style="color: var(--sc-warning);">
+                                    @for (var i = 1; i <= 5; i++)
+                                    {
+                                        <i class="bi @(i <= r.Rating ? "bi-star-fill" : "bi-star")"></i>
+                                    }
+                                </span>
+                                <span class="sc-muted-text">@r.CreatedAt.ToString("yyyy-MM-dd")</span>
+                            </div>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(r.Comment))
+                    {
+                        <p class="mt-2 mb-0">@r.Comment</p>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>

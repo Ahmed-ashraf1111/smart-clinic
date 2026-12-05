@@ -1,0 +1,88 @@
+﻿@model List<SmartClinic.Web.ViewModels.ScheduleItemViewModel>
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_MySchedule;
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <h3 class="mb-1">@SharedResource.Nav_MySchedule</h3>
+            <span class="sc-muted-text">@Model.Count @SharedResource.PeriodsCountUnit</span>
+        </div>
+        <a asp-action="AddSchedule" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.AddWorkingPeriodTip">
+            <i class="bi bi-plus-lg"></i>
+        </a>
+    </div>
+
+    @if (TempData["ScheduleMessage"] != null)
+    {
+        <div class="sc-alert mb-4">@TempData["ScheduleMessage"]</div>
+    }
+
+    @if (TempData["ScheduleError"] != null)
+    {
+        <div class="sc-alert mb-4">@TempData["ScheduleError"]</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="sc-card p-4 text-center">
+            <i class="bi bi-calendar-week fs-1 sc-muted-text"></i>
+            <p class="sc-muted-text mt-2 mb-0">@SharedResource.NoWorkingPeriodsAdded</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var s in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="sc-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="mb-0">@System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(s.DayOfWeek)</h5>
+                            <div class="d-flex align-items-center gap-2">
+                                @if (!s.IsActive)
+                                {
+                                    <span class="sc-badge">@SharedResource.InactiveBadge</span>
+                                }
+                                <form asp-action="ToggleSchedule" method="post" class="m-0">
+                                    <input type="hidden" name="id" value="@s.Id" />
+                                    <button type="submit" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" title="@(s.IsActive ? SharedResource.DeactivatePeriodTip : SharedResource.ActivatePeriodTip)">
+                                        <i class="bi @(s.IsActive ? "bi-pause-circle" : "bi-play-circle")"></i>
+                                    </button>
+                                </form>
+                                <form asp-action="DeleteSchedule" method="post" class="m-0" data-confirm="@SharedResource.DeletePeriodConfirm">
+                                    <input type="hidden" name="id" value="@s.Id" />
+                                    <button type="submit" class="btn sc-btn-outline sc-btn-danger sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.DeletePeriodTip">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <i class="bi bi-clock me-2 sc-muted-text"></i><span dir="ltr">@s.StartTime.ToString("HH:mm") - @s.EndTime.ToString("HH:mm")</span>
+                        </div>
+                        <div class="mb-2">
+                            <i class="bi bi-hourglass-split me-2 sc-muted-text"></i>@s.SlotDurationMinutes @SharedResource.MinutesUnit
+                        </div>
+                        <div class="mb-2">
+                            @if (s.ConsultationType == SmartClinic.Web.Models.ConsultationType.Online)
+                            {
+                                <i class="bi bi-camera-video me-2 sc-muted-text"></i><span>@SharedResource.OnlineConsultation</span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-hospital me-2 sc-muted-text"></i><span>@s.ClinicName</span>
+                            }
+                        </div>
+                        <div>
+                            <i class="bi bi-cash me-2 sc-muted-text"></i><span dir="ltr">@s.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) @SharedResource.CurrencyUnit</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,35 @@
+﻿@model List<SmartClinic.Web.ViewModels.DoctorAppointmentItemViewModel>
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Appointments;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <h3 class="mb-4">@SharedResource.Nav_Appointments</h3>
+
+            @if (TempData["AppointmentMessage"] != null)
+            {
+                <div class="sc-alert mb-4">@TempData["AppointmentMessage"]</div>
+            }
+
+            @if (TempData["AppointmentError"] != null)
+            {
+                <div class="sc-alert mb-4">@TempData["AppointmentError"]</div>
+            }
+
+            <div id="appointmentListRoot" data-list-url="@Url.Action("List", "DoctorAppointments")">
+                <partial name="_AppointmentList" model="Model" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/doctorAppointments.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,122 @@
+﻿@model SmartClinic.Web.ViewModels.ReportsViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Reports;
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">@SharedResource.Nav_Reports</h2>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-person-check fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.ApprovedDoctorsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.ApprovedDoctors</div>
+                        <div class="sc-muted-text">@SharedResource.ApprovedDoctorsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-hourglass-split fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.PendingAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.PendingAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.PendingAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-calendar-check fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.ConfirmedAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.ConfirmedAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.ConfirmedAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-check2-circle fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.CompletedAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.CompletedAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.CompletedAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-x-circle fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.CancelledAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.CancelledAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.CancelledAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-flag fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.TotalComplaintsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.TotalComplaints</div>
+                        <div class="sc-muted-text">@SharedResource.TotalComplaintsStat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sc-card p-4 mt-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-table fs-4 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.Doctors"></i>
+            <span class="sc-muted-text">@SharedResource.ReportsDoctorsOverview</span>
+        </div>
+
+        @if (!Model.Doctors.Any())
+        {
+            <p class="sc-muted-text mb-0">@SharedResource.NoDoctorsYet</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@SharedResource.Doctor</th>
+                            <th>@SharedResource.Nav_Appointments</th>
+                            <th>@SharedResource.Status_Completed</th>
+                            <th>@SharedResource.RatingColumn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Doctors)
+                        {
+                            <tr>
+                                <td>@item.DoctorName</td>
+                                <td>@item.TotalAppointments</td>
+                                <td>@item.CompletedAppointments</td>
+                                <td><span dir="ltr">@item.AverageRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) (@item.ReviewsCount)</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

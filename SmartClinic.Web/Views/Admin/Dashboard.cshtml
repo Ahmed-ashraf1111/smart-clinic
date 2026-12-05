@@ -1,0 +1,18 @@
+﻿@model SmartClinic.Web.ViewModels.AdminDashboardViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Dashboard;
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">@SharedResource.Nav_Dashboard</h2>
+
+    <div id="dashboardStatsRoot" data-list-url="@Url.Action("Stats", "Admin")">
+        <partial name="_DashboardStats" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboardStats.js" asp-append-version="true"></script>
+}

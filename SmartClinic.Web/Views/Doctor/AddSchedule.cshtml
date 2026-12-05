@@ -1,0 +1,165 @@
+﻿@model SmartClinic.Web.ViewModels.AddScheduleViewModel
+@using SmartClinic.Web.ViewModels
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+@{
+    ViewData["Title"] = SharedResource.AddWorkingPeriodTitle;
+
+    // Week order used in Egypt, starting from Saturday
+    var weekDays = new[]
+    {
+        DayOfWeek.Saturday, DayOfWeek.Sunday, DayOfWeek.Monday, DayOfWeek.Tuesday,
+        DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday
+    };
+
+    var isOnline = Model.ConsultationType == ConsultationType.Online;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="sc-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="sc-auth-icon mx-auto mb-3">
+                        <i class="bi bi-calendar-plus"></i>
+                    </div>
+                    <h3 class="mb-1">@SharedResource.AddWorkingPeriodTitle</h3>
+                    <p class="sc-muted-text mb-0">@SharedResource.AddWorkingPeriodSubtitle</p>
+                </div>
+
+                <form asp-action="AddSchedule" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">@SharedResource.ScheduleDaysLabel</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var day in weekDays)
+                            {
+                                var dayId = "day" + (int)day;
+                                <input type="checkbox" class="btn-check" name="Days" id="@dayId" value="@((int)day)" @(Model.Days.Contains(day) ? "checked" : "") />
+                                <label class="btn sc-btn-outline" for="@dayId">@System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day)</label>
+                            }
+                        </div>
+                        <span asp-validation-for="Days" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">@SharedResource.ScheduleConsultationTypeLabel</label>
+                        <div class="d-flex gap-2">
+                            <input type="radio" class="btn-check" name="ConsultationType" id="typeInClinic" value="@((int)ConsultationType.InClinic)" @(!isOnline ? "checked" : "") />
+                            <label class="btn sc-btn-outline sc-icon-btn" for="typeInClinic" data-bs-toggle="tooltip" title="@SharedResource.InClinicConsultation">
+                                <i class="bi bi-hospital"></i>
+                            </label>
+
+                            <input type="radio" class="btn-check" name="ConsultationType" id="typeOnline" value="@((int)ConsultationType.Online)" @(isOnline ? "checked" : "") />
+                            <label class="btn sc-btn-outline sc-icon-btn" for="typeOnline" data-bs-toggle="tooltip" title="@SharedResource.OnlineConsultation">
+                                <i class="bi bi-camera-video"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="clinicPanel" class="mb-3 @(isOnline ? "d-none" : "")">
+                        <label asp-for="ClinicId" class="form-label">@SharedResource.ScheduleClinicLabel</label>
+                        @if (Model.Clinics.Count == 0)
+                        {
+                            <p class="sc-muted-text mb-0">
+                                @SharedResource.NotInAnyClinicYet
+                                <a asp-action="AddClinic" class="sc-link-strong">@SharedResource.AddClinicFirst</a>
+                            </p>
+                        }
+                        else
+                        {
+                            <div class="sc-input-group">
+                                <i class="bi bi-hospital"></i>
+                                <select asp-for="ClinicId" asp-items="@(new SelectList(Model.Clinics, nameof(DoctorClinicViewModel.Id), nameof(DoctorClinicViewModel.Name)))" class="form-select sc-input">
+                                    <option value="">@SharedResource.ChooseClinicOption</option>
+                                </select>
+                            </div>
+                        }
+                        <span asp-validation-for="ClinicId" class="text-danger"></span>
+                    </div>
+
+                    <div id="linkPanel" class="mb-3 @(isOnline ? "" : "d-none")">
+                        <label asp-for="OnlineMeetingUrl" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-link-45deg"></i>
+                            <input asp-for="OnlineMeetingUrl" type="text" class="form-control sc-input" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="OnlineMeetingUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label asp-for="StartTime" class="form-label"></label>
+                            <div class="sc-input-group">
+                                <i class="bi bi-clock"></i>
+                                <input asp-for="StartTime" type="time" value="@Model.StartTime.ToString("HH:mm")" class="form-control sc-input" />
+                            </div>
+                            <span asp-validation-for="StartTime" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-6 mb-3">
+                            <label asp-for="EndTime" class="form-label"></label>
+                            <div class="sc-input-group">
+                                <i class="bi bi-clock-history"></i>
+                                <input asp-for="EndTime" type="time" value="@Model.EndTime.ToString("HH:mm")" class="form-control sc-input" />
+                            </div>
+                            <span asp-validation-for="EndTime" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <label asp-for="SlotDurationMinutes" class="form-label"></label>
+                            <div class="sc-input-group">
+                                <i class="bi bi-hourglass-split"></i>
+                                <input asp-for="SlotDurationMinutes" type="number" min="10" max="120" step="5" class="form-control sc-input" />
+                            </div>
+                            <span asp-validation-for="SlotDurationMinutes" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-6 mb-4">
+                            <label asp-for="Price" class="form-label"></label>
+                            <div class="sc-input-group">
+                                <i class="bi bi-cash"></i>
+                                <input asp-for="Price" type="number" min="0" step="0.01" class="form-control sc-input" />
+                                <span class="sc-input-suffix">@SharedResource.CurrencyUnit</span>
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a asp-action="Schedules" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.Back">
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <button type="submit" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.SaveWorkingPeriodTip">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const typeOnline = document.getElementById("typeOnline");
+        const clinicPanel = document.getElementById("clinicPanel");
+        const linkPanel = document.getElementById("linkPanel");
+
+        // Shows the clinic field for in clinic periods and the link field for online ones
+        function updateTypePanels() {
+            const online = typeOnline.checked;
+            clinicPanel.classList.toggle("d-none", online);
+            linkPanel.classList.toggle("d-none", !online);
+        }
+
+        document.querySelectorAll('input[name="ConsultationType"]').forEach(function (radio) {
+            radio.addEventListener("change", updateTypePanels);
+        });
+
+        updateTypePanels();
+    </script>
+}

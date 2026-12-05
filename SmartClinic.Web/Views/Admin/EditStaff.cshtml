@@ -1,0 +1,65 @@
+﻿@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+@model SmartClinic.Web.ViewModels.EditStaffViewModel
+@{
+    ViewData["Title"] = SharedResource.EditStaffTitle;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="sc-card p-4 mt-4 mb-4">
+            <div class="d-flex justify-content-center mb-3">
+                <div class="sc-auth-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+            </div>
+
+            <h2 class="mb-1 text-center">@SharedResource.EditStaffTitle</h2>
+            <p class="sc-text-muted text-center mb-4">@SharedResource.EditStaffSubtitle</p>
+
+            <form asp-action="EditStaff" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label class="form-label">@SharedResource.FullName</label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-person"></i>
+                        <input type="text" class="form-control sc-input" value="@Model.FullName" readonly />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">@SharedResource.Email</label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-envelope"></i>
+                        <input type="text" class="form-control sc-input" value="@Model.Email" readonly />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="sc-section-title">@SharedResource.StaffPermissionsColumn</div>
+                    <div class="row g-2">
+                        @foreach (var permission in Permissions.All)
+                        {
+                            <div class="col-sm-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           name="SelectedPermissions" value="@permission" id="perm_@permission"
+                                    @(Model.SelectedPermissions.Contains(permission) ? "checked" : "") />
+                                    <label class="form-check-label" for="perm_@permission">@(SharedResource.ResourceManager.GetString("Permission_" + permission, System.Globalization.CultureInfo.CurrentUICulture) ?? permission)</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <button type="submit" class="btn sc-btn-primary w-100 mb-2">
+                    <i class="bi bi-check-lg me-1"></i> @SharedResource.SaveChangesTip
+                </button>
+                <a asp-action="StaffList" class="btn sc-btn-outline w-100">
+                    <i class="bi bi-x-lg me-1"></i> @SharedResource.CancelLabel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

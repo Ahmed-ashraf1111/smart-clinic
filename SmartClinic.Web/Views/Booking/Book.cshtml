@@ -1,0 +1,84 @@
+﻿@model SmartClinic.Web.ViewModels.BookDoctorViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = Model.FullName;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+    var workingDays = string.Join(',', Model.WorkingDays);
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="sc-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sc-auth-icon sc-doctor-avatar">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                        {
+                            <img src="@Model.ProfileImageUrl" alt="@Model.FullName" class="sc-doctor-photo" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-person"></i>
+                        }
+                    </div>
+                    <div>
+                        <h4 class="mb-0">@Model.FullName</h4>
+                        <span class="sc-muted-text">@(SharedResource.ResourceManager.GetString("Title_" + Model.Title, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.Title) - @specialty</span>
+                    </div>
+                </div>
+            </div>
+
+            @if (TempData["BookingError"] != null)
+            {
+                <div class="sc-alert mb-4">@TempData["BookingError"]</div>
+            }
+
+            <div id="bookingRoot"
+                 data-doctor-id="@Model.Id"
+                 data-max-days="@Model.MaxDaysAhead"
+                 data-working-days="@workingDays"
+                 data-slots-url="@Url.Action("Slots", "Booking")">
+
+                <h5 class="mb-3">@SharedResource.ChooseDay</h5>
+                <div class="sc-card p-3 mb-4">
+                    <div id="dayStrip" class="sc-day-strip"></div>
+                </div>
+
+                <h5 class="mb-3">@SharedResource.AvailableTimes</h5>
+                <div class="sc-card p-4 mb-4">
+                    <p id="slotHint" class="sc-muted-text mb-0">@SharedResource.PickDayHint</p>
+                    <div id="slotList" class="sc-slot-list"></div>
+                </div>
+
+                <form asp-action="Book" method="post">
+                    <input type="hidden" name="DoctorId" value="@Model.Id" />
+                    <input type="hidden" id="SelectedDate" name="Date" />
+                    <input type="hidden" id="SelectedScheduleId" name="ScheduleId" />
+                    <input type="hidden" id="SelectedStartTime" name="StartTime" />
+
+                    <div class="sc-card p-4">
+                        <label for="PatientNotes" class="form-label">@SharedResource.NotesForDoctor</label>
+                        <textarea id="PatientNotes" name="PatientNotes" class="form-control sc-input" rows="3" maxlength="500"></textarea>
+
+                        <div class="d-flex justify-content-end mt-3">
+                            <span class="d-inline-block" data-bs-toggle="tooltip" data-bs-title="@SharedResource.SelectTimeFirst">
+                                <button type="submit" id="confirmBooking" class="btn sc-btn-primary sc-icon-btn" disabled>
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>window.scBooking = { loading: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Loading)), loadFailed: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.SlotsLoadFailed)), noTimes: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.NoFreeTimes)) };</script>
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,80 @@
+﻿@model SmartClinic.Web.ViewModels.DoctorProfileViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_MyProfile;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="sc-card p-4 text-center">
+
+                @if (TempData["ProfileMessage"] != null)
+                {
+                    <div class="sc-alert">@TempData["ProfileMessage"]</div>
+                }
+
+                @if (TempData["ProfileError"] != null)
+                {
+                    <div class="sc-alert">@TempData["ProfileError"]</div>
+                }
+
+                <form asp-action="Profile" method="post" enctype="multipart/form-data" id="photoForm">
+                    <div class="d-flex justify-content-center mb-3">
+                        <div class="sc-profile-wrap">
+                            @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                            {
+                                <img src="@Model.ProfileImageUrl" alt="@Model.FullName" class="sc-profile-photo" />
+                            }
+                            else
+                            {
+                                <div class="sc-auth-icon sc-profile-photo-empty">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            }
+
+                            <label for="ImageFile" class="btn sc-btn-primary sc-icon-btn sc-profile-camera" title="@SharedResource.ChangePhotoTip">
+                                <i class="bi bi-camera"></i>
+                            </label>
+                            <input type="file" id="ImageFile" name="ImageFile" accept=".jpg,.jpeg,.png,.webp" hidden />
+                        </div>
+                    </div>
+                </form>
+
+                <h3 class="mb-1">@Model.FullName</h3>
+                <p class="sc-muted-text mb-4">
+                    <i class="bi bi-heart-pulse me-1"></i>@Model.SpecialtyName
+                </p>
+
+                <form asp-action="EditProfileInfo" method="post" class="text-start">
+                    <div class="mb-3">
+                        <label for="Bio" class="form-label sc-muted-text">@SharedResource.Bio</label>
+                        <textarea id="Bio" name="Bio" rows="4" maxlength="1000" class="form-control sc-input">@Model.Bio</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="YearsOfExperience" class="form-label sc-muted-text">@SharedResource.YearsOfExperience</label>
+                        <input type="number" id="YearsOfExperience" name="YearsOfExperience" min="0" max="60" value="@Model.YearsOfExperience" class="form-control sc-input" />
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.SaveTip">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Send the form as soon as a file is chosen
+        document.getElementById("ImageFile").addEventListener("change", function () {
+            if (this.files.length > 0) {
+                document.getElementById("photoForm").submit();
+            }
+        });
+    </script>
+}

@@ -1,0 +1,72 @@
+﻿@model List<SmartClinic.Web.ViewModels.StaffComplaintItemViewModel>
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Complaints;
+
+    // One tab for each status, the open ones come first
+    var tabs = new[]
+    {
+        (Status: ComplaintStatus.Open, Id: "open"),
+        (Status: ComplaintStatus.InReview, Id: "inreview"),
+        (Status: ComplaintStatus.Resolved, Id: "resolved")
+    };
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <h3 class="mb-1">@SharedResource.Nav_Complaints</h3>
+        <span class="sc-muted-text">@Model.Count @SharedResource.ComplaintsCountUnit</span>
+    </div>
+
+    <ul class="nav nav-pills mb-4 gap-2" id="complaintTabs" role="tablist">
+        @for (var i = 0; i < tabs.Length; i++)
+        {
+            var tab = tabs[i];
+            var count = Model.Count(c => c.Status == tab.Status);
+            <li class="nav-item" role="presentation">
+                <button class="nav-link @(i == 0 ? "active" : "")" id="@(tab.Id)-tab" data-bs-toggle="pill" data-bs-target="#@(tab.Id)Pane" type="button" role="tab">@(SharedResource.ResourceManager.GetString("ComplaintStatus_" + tab.Status, System.Globalization.CultureInfo.CurrentUICulture) ?? tab.Status.ToString()) (@count)</button>
+            </li>
+        }
+    </ul>
+
+    <div class="tab-content">
+        @for (var i = 0; i < tabs.Length; i++)
+        {
+            var tab = tabs[i];
+            var items = Model.Where(c => c.Status == tab.Status).ToList();
+            <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="@(tab.Id)Pane" role="tabpanel">
+                @if (items.Count == 0)
+                {
+                    <div class="sc-card p-4 text-center">
+                        <i class="bi bi-inbox fs-1 sc-muted-text"></i>
+                        <p class="sc-muted-text mt-2 mb-0">@SharedResource.NoComplaintsHere</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="row g-4">
+                        @foreach (var c in items)
+                        {
+                            <div class="col-md-6 col-lg-4">
+                                <a asp-controller="StaffComplaints" asp-action="Details" asp-route-id="@c.Id" aria-label="@c.Subject" class="sc-card sc-doctor-card p-4 h-100 d-block text-decoration-none text-reset">
+                                    <h5 class="mb-3">@c.Subject</h5>
+                                    <div class="sc-muted-text mb-1">
+                                        <i class="bi bi-person me-2"></i>@c.PatientName
+                                    </div>
+                                    <div class="sc-muted-text mb-1">
+                                        <i class="bi bi-person-heart me-2"></i>@c.DoctorName
+                                    </div>
+                                    <div class="sc-muted-text small">
+                                        <i class="bi bi-calendar-event me-2"></i>@c.CreatedAt.ToString("yyyy-MM-dd")
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

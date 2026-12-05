@@ -1,0 +1,87 @@
+﻿@model SmartClinic.Web.ViewModels.AdminDashboardViewModel
+@using SmartClinic.Web.Resources
+
+<div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="ManageDoctors" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-person-check fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.ApprovedDoctorsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.ApprovedDoctors</div>
+                        <div class="sc-muted-text">@SharedResource.ApprovedDoctorsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="DoctorRequests" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-person-exclamation fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.OpenDoctorRequestsTip"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.PendingDoctorRequests</div>
+                        <div class="sc-muted-text">@SharedResource.PendingDoctorRequestsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="StaffComplaints" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-flag fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.OpenComplaintsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.OpenComplaints</div>
+                        <div class="sc-muted-text">@SharedResource.OpenComplaintsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="StaffAppointments" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-hourglass-split fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.PendingAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.PendingAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.PendingAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="StaffAppointments" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-calendar-check fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.ConfirmedAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.ConfirmedAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.ConfirmedAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <a asp-controller="StaffAppointments" asp-action="Index" class="text-decoration-none">
+            <div class="sc-card sc-doctor-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-check2-circle fs-1 sc-stat-icon" data-bs-toggle="tooltip" title="@SharedResource.CompletedAppointmentsStat"></i>
+                    <div>
+                        <div class="fs-2 fw-bold sc-stat-number">@Model.CompletedAppointments</div>
+                        <div class="sc-muted-text">@SharedResource.CompletedAppointmentsStat</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

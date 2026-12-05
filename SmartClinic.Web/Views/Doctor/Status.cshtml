@@ -1,0 +1,65 @@
+﻿@model SmartClinic.Web.Models.Doctor
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.ApplicationStatusTitle;
+    var isRejected = Model.ApprovalStatus == DoctorApprovalStatus.Rejected;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialtyName = isArabic && !string.IsNullOrEmpty(Model.Specialty?.NameAr) ? Model.Specialty!.NameAr : Model.Specialty?.Name;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="sc-card p-4 text-center">
+
+                <div class="d-flex justify-content-center mb-3">
+                    <div class="sc-auth-icon">
+                        @if (isRejected)
+                        {
+                            <i class="bi bi-x-lg"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-hourglass-split"></i>
+                        }
+                    </div>
+                </div>
+
+                @if (isRejected)
+                {
+                    <h3 class="mb-3">@SharedResource.ApplicationRejectedTitle</h3>
+                    <p class="sc-muted-text">
+                        @SharedResource.ApplicationRejectedText
+                    </p>
+                }
+                else
+                {
+                    <h3 class="mb-3">@SharedResource.ApplicationUnderReviewTitle</h3>
+                    <p class="sc-muted-text">
+                        @SharedResource.ApplicationUnderReviewText
+                    </p>
+                }
+
+                <hr />
+
+                <div class="text-start">
+                    <div class="mb-2">
+                        <i class="bi bi-heart-pulse me-2 sc-muted-text"></i>
+                        <strong>@SharedResource.Specialty:</strong> @(specialtyName ?? "-")
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-card-text me-2 sc-muted-text"></i>
+                        <strong>@SharedResource.LicenseNumber:</strong> @Model.LicenseNumber
+                    </div>
+                    <div class="mb-2">
+                        <strong>@SharedResource.StatusLabel:</strong>
+                        <span class="sc-status @(isRejected ? "sc-status-inactive" : "sc-status-pending")">@(SharedResource.ResourceManager.GetString("ApprovalStatus_" + Model.ApprovalStatus, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.ApprovalStatus.ToString())</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

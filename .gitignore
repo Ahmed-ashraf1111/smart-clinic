@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+.vs/
+
+# Node and Playwright
+e2e-tests/node_modules/
+e2e-tests/test-results/
+e2e-tests/playwright-report/
+e2e-tests/0)
+
+# Runtime uploads and local backups
+SmartClinic.Web/wwwroot/uploads/
+uploads-backup/
+*.bak
+
+# Local outputs
+test-output.txt
+e2e-output.txt
+build-output.txt
+
+# Publish profiles (host name and credentials)
+*.pubxml
+*.pubxml.user
+*.publishSettings
+
+# Not reviewed yet
+assets/
+*.csproj.user

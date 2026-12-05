@@ -1,0 +1,61 @@
+﻿
+@using SmartClinic.Web.Resources
+@{
+    ViewData["Title"] = "Home";
+    ViewData["FullWidth"] = true;
+
+    // Import map as a plain C# string so Razor does not try to parse the JSON braces
+    var importMap = "{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js\",\"three/addons/\":\"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/\"}}";
+
+    // Specialties as JSON, filtered by body region in the browser
+    var specialtiesJson = ViewBag.SpecialtiesJson as string ?? "[]";
+}
+
+<section class="hm-hero">
+    <div class="hm-orb hm-orb-blue"></div>
+    <div class="hm-orb hm-orb-teal"></div>
+
+    <div class="hm-stage">
+        <canvas id="bodyCanvas"></canvas><div id="bodyLoader" class="hm-loader"><svg class="hm-loader-body" viewBox="0 0 100 200" aria-hidden="true"><circle cx="50" cy="16" r="12" /><path d="M30 34h40l14 62-8 3-10-40v54l6 46h-12l-6-44-6 44H36l6-46V59L32 99l-8-3z" /></svg><div class="hm-loader-bar"><span id="bodyLoaderFill"></span></div></div>
+    </div>
+
+    <div class="hm-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="sc-alert mb-3">@TempData["Success"]</div>
+        }
+        <span class="hm-eyebrow"><i class="bi bi-stars"></i> @SharedResource.Home_Eyebrow</span>
+        <h1 class="hm-title">@SharedResource.Home_TitleStart <span>@SharedResource.Home_TitleHighlight</span></h1>
+        <p class="hm-lead">
+            @SharedResource.Home_Lead
+        </p>
+        <div class="hm-actions">
+            <a class="btn sc-btn-primary" asp-controller="Doctors" asp-action="Index"><i class="bi bi-search-heart"></i> @SharedResource.Home_FindDoctor</a>
+            <a class="btn sc-btn-outline" asp-controller="Account" asp-action="RegisterPatient"><i class="bi bi-person-plus"></i> @SharedResource.Home_CreateAccount</a>
+        </div>
+        <div class="hm-stats">
+            <div class="hm-stat"><i class="bi bi-person-check"></i><div><strong class="hm-count" data-target="@(ViewBag.DoctorsCount ?? 0)">0</strong><span>@SharedResource.Home_VerifiedDoctors</span></div></div>
+            <div class="hm-stat"><i class="bi bi-heart-pulse"></i><div><strong class="hm-count" data-target="@(ViewBag.SpecialtiesCount ?? 0)">0</strong><span>@SharedResource.Specialties</span></div></div>
+        </div>
+    </div>
+
+    <aside id="regionPanel" class="hm-panel" hidden>
+        <div class="hm-panel-head">
+            <h2 id="regionTitle" class="hm-panel-title"></h2>
+            <button type="button" id="regionClose" class="btn sc-btn-outline sc-icon-btn" aria-label="@SharedResource.Home_Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div id="regionList" class="hm-panel-list"></div>
+    </aside>
+
+    <div class="hm-hint"><i class="bi bi-hand-index me-1"></i> @SharedResource.Home_DragToRotate</div><div class="hm-credit">3D model: <a href="https://sketchfab.com/3d-models/human-body-base-mesh-male-3678451d8ccb435e833f8a10729c09f5" target="_blank" rel="noopener noreferrer">Human Body Base Mesh Male</a> by ferrumiron6, licensed under CC BY</div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    @Html.Raw("<script type=\"importmap\">" + importMap + "</script>")
+    @Html.Raw("<script>window.scSpecialties = " + specialtiesJson + ";</script>")
+    @Html.Raw("<script>window.scText = " + System.Text.Json.JsonSerializer.Serialize(new { head = SharedResource.Region_Head, chest = SharedResource.Region_Chest, abdomen = SharedResource.Region_Abdomen, arms = SharedResource.Region_Arms, legs = SharedResource.Region_Legs, back = SharedResource.Region_Back, general = SharedResource.Region_General }) + ";</script>")
+    <script type="module" src="~/js/home3d.js" asp-append-version="true"></script><script src="~/js/homeStats.js" asp-append-version="true"></script>
+}

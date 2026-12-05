@@ -1,0 +1,90 @@
+﻿@model SmartClinic.Web.ViewModels.ReviewFormViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.RateYourVisit;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="sc-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sc-auth-icon sc-doctor-avatar">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">@Model.DoctorName</h5>
+                        <span class="sc-muted-text">@specialty</span>
+                        <div class="sc-muted-text small mt-1">
+                            <i class="bi bi-calendar-event me-1"></i>@Model.AppointmentDate.ToString("dddd"), <span dir="ltr">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-controller="Reviews" asp-action="Create" method="post">
+                <input type="hidden" asp-for="AppointmentId" />
+
+                <div class="sc-card p-4">
+                    <label class="form-label">@SharedResource.YourRating</label>
+
+                    <div class="sc-rating" id="ratingStars">
+                        <input type="radio" name="Rating" id="star5" value="5" @(Model.Rating == 5 ? "checked" : "") />
+                        <label for="star5"><i class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="Rating" id="star4" value="4" @(Model.Rating == 4 ? "checked" : "") />
+                        <label for="star4"><i class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="Rating" id="star3" value="3" @(Model.Rating == 3 ? "checked" : "") />
+                        <label for="star3"><i class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="Rating" id="star2" value="2" @(Model.Rating == 2 ? "checked" : "") />
+                        <label for="star2"><i class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="Rating" id="star1" value="1" @(Model.Rating == 1 ? "checked" : "") />
+                        <label for="star1"><i class="bi bi-star-fill"></i></label>
+                    </div>
+
+                    <div id="ratingWord" class="sc-rating-word sc-muted-text">@SharedResource.TapStarToRate</div>
+                    <span asp-validation-for="Rating" class="text-danger small d-block mt-1"></span>
+
+                    <label for="Comment" class="form-label mt-4">@SharedResource.CommentOptional</label>
+                    <textarea asp-for="Comment" class="form-control sc-input" rows="4" maxlength="500"></textarea>
+                    <span asp-validation-for="Comment" class="text-danger small"></span>
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <a asp-controller="Booking" asp-action="MyAppointments" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.Back">
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <button type="submit" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.SubmitReview">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.scReview = { tap: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.TapStarToRate)), words: { 1: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Rating_1)), 2: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Rating_2)), 3: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Rating_3)), 4: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Rating_4)), 5: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.Rating_5)) } };
+        (function () {
+            var words = (window.scReview && window.scReview.words) || { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very good", 5: "Excellent" };
+            var wordBox = document.getElementById("ratingWord");
+            var inputs = document.querySelectorAll("#ratingStars input[name='Rating']");
+
+            function showWord() {
+                var checked = document.querySelector("#ratingStars input[name='Rating']:checked");
+                wordBox.textContent = checked ? words[checked.value] : ((window.scReview && window.scReview.tap) || "Tap a star to rate");
+            }
+
+            inputs.forEach(function (input) {
+                input.addEventListener("change", showWord);
+            });
+
+            showWord();
+        })();
+    </script>
+}

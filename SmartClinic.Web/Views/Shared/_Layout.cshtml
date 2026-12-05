@@ -1,0 +1,287 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Authorization
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+@inject IAuthorizationService AuthorizationService
+@{
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var lang = isArabic ? "ar" : "en";
+    var dir = isArabic ? "rtl" : "ltr";
+    var canReviewDoctors = (await AuthorizationService.AuthorizeAsync(User, Permissions.ReviewDoctorRequests)).Succeeded;
+    var canViewReviews = (await AuthorizationService.AuthorizeAsync(User, Permissions.ViewReviews)).Succeeded;
+    var canManageAppointments = (await AuthorizationService.AuthorizeAsync(User, Permissions.ManageAppointments)).Succeeded;
+    var canRespondToComplaints = (await AuthorizationService.AuthorizeAsync(User, Permissions.RespondToComplaints)).Succeeded;
+    var canViewReports = (await AuthorizationService.AuthorizeAsync(User, Permissions.ViewReports)).Succeeded;
+    var canManageDoctors = (await AuthorizationService.AuthorizeAsync(User, Permissions.ManageDoctors)).Succeeded;
+
+    // Current controller name, used to highlight the active navbar link
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var isHomeActive = currentController == "Home";
+    var isDashboardActive = currentController == "Admin" && ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard";
+    var isStaffActive = currentController == "Admin" && !isDashboardActive;
+    var isDoctorsActive = currentController == "Doctors";
+    var isRequestsActive = currentController == "DoctorRequests";
+    var isReviewsActive = currentController == "DoctorReviews";
+    var isAppointmentsActive = currentController == "StaffAppointments";
+    var isComplaintsActive = currentController == "StaffComplaints";
+    var isReportsActive = currentController == "Reports";
+    var isManageDoctorsActive = currentController == "ManageDoctors";
+
+    // Pages can set ViewData["FullWidth"] = true to skip the centered container
+    var isFullWidth = ViewData["FullWidth"] as bool? == true;
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @SharedResource.AppName</title>
+    <script>
+            (function () {
+                var theme = localStorage.getItem("sc-theme") || "dark";
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/@(isArabic ? "bootstrap.rtl.min.css" : "bootstrap.min.css")" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SmartClinic.Web.styles.css" asp-append-version="true" />
+    <link rel="icon" type="image/svg+xml" href="~/images/logo/logo-symbol.svg" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="~/images/logo/symbol-180.png" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm sc-navbar mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand sc-brand" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/images/logo/logo-symbol.svg" alt="" class="sc-brand-logo me-2" />@SharedResource.AppName</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link sc-link sc-nav-link @(isHomeActive ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house"></i><span>@SharedResource.Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sc-link sc-nav-link @(isDoctorsActive ? "active" : "")" asp-area="" asp-controller="Doctors" asp-action="Index">
+                                <i class="bi bi-heart-pulse"></i><span>@SharedResource.Specialties</span>
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isDashboardActive ? "active" : "")" asp-controller="Admin" asp-action="Dashboard">
+                                    <i class="bi bi-speedometer2"></i><span>@SharedResource.Nav_Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isStaffActive ? "active" : "")" asp-controller="Admin" asp-action="StaffList">
+                                    <i class="bi bi-people"></i><span>@SharedResource.Nav_Staff</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canReviewDoctors)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isRequestsActive ? "active" : "")" asp-controller="DoctorRequests" asp-action="Index">
+                                    <i class="bi bi-person-check"></i><span>@SharedResource.Nav_Requests</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canViewReviews)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isReviewsActive ? "active" : "")" asp-controller="DoctorReviews" asp-action="Index">
+                                    <i class="bi bi-star"></i><span>@SharedResource.Nav_Reviews</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canManageAppointments)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isAppointmentsActive ? "active" : "")" asp-controller="StaffAppointments" asp-action="Index">
+                                    <i class="bi bi-calendar2-week"></i><span>@SharedResource.Nav_Appointments</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canRespondToComplaints)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isComplaintsActive ? "active" : "")" asp-controller="StaffComplaints" asp-action="Index">
+                                    <i class="bi bi-flag"></i><span>@SharedResource.Nav_Complaints</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canViewReports)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isReportsActive ? "active" : "")" asp-controller="Reports" asp-action="Index">
+                                    <i class="bi bi-graph-up"></i><span>@SharedResource.Nav_Reports</span>
+                                </a>
+                            </li>
+                        }
+                        @if (canManageDoctors)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sc-link sc-nav-link @(isManageDoctorsActive ? "active" : "")" asp-controller="ManageDoctors" asp-action="Index">
+                                    <i class="bi bi-person-gear"></i><span>@SharedResource.Nav_Doctors</span>
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        @if (User.IsInRole(AppRoles.Doctor))
+                        {
+                            <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Doctor" asp-action="Profile" aria-label="@SharedResource.Nav_MyProfile" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_MyProfile"><i class="bi bi-person-circle"></i></a> <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Doctor" asp-action="Clinics" aria-label="@SharedResource.Nav_MyClinics" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_MyClinics"><i class="bi bi-hospital"></i></a> <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Doctor" asp-action="Schedules" data-bs-toggle="tooltip" title="@SharedResource.Nav_MySchedule"><i class="bi bi-calendar-week"></i></a>
+                        }
+                        @if (User.IsInRole(AppRoles.Doctor))
+                        {
+                            <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Doctor" asp-action="Dashboard" aria-label="@SharedResource.Nav_Dashboard" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_Dashboard"><i class="bi bi-speedometer2"></i></a>
+                            <a class="btn sc-btn-outline sc-icon-btn" asp-controller="DoctorAppointments" asp-action="Index" aria-label="@SharedResource.Nav_Appointments" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_Appointments"><i class="bi bi-journal-medical"></i></a>
+                        }
+                        @if (User.IsInRole(AppRoles.Patient))
+                        {
+                            <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Booking" asp-action="MyAppointments" aria-label="@SharedResource.Nav_MyAppointments" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_MyAppointments"><i class="bi bi-calendar-check"></i></a>
+                        }
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="dropdown">
+                                <button type="button" id="notifBell" class="btn sc-btn-outline sc-icon-btn position-relative" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="@SharedResource.Nav_Notifications">
+                                    <i class="bi bi-bell"></i>
+                                    <span id="notifBadge" class="sc-notif-badge d-none">0</span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end sc-notif-menu p-0">
+                                    <div id="notifList" class="sc-notif-list"></div>
+                                    <a class="sc-notif-all" asp-controller="Notifications" asp-action="Index">@SharedResource.Nav_ViewAll</a>
+                                </div>
+                            </div>
+                        }
+                        <button type="button" id="themeToggle" class="btn sc-btn-outline sc-icon-btn" aria-label="@SharedResource.Nav_ToggleTheme" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Nav_Theme">
+                            <i class="bi bi-circle-half"></i>
+                        </button>
+                        <form asp-controller="Culture" asp-action="SetLanguage" method="post" class="d-flex m-0">
+                            <input type="hidden" name="culture" value="@(isArabic ? "en" : "ar")" />
+                            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                            <button type="submit" class="btn sc-btn-outline sc-icon-btn" aria-label="@SharedResource.Nav_Language" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@(isArabic ? "English" : "العربية")">
+                                <i class="bi bi-translate"></i>
+                            </button>
+                        </form>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex m-0">
+                                <button type="submit" class="btn sc-btn-outline sc-icon-btn" aria-label="@SharedResource.Logout" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Logout">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn sc-btn-outline sc-icon-btn" asp-controller="Account" asp-action="RegisterPatient" aria-label="@SharedResource.Register" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Register">
+                                <i class="bi bi-person-plus"></i>
+                            </a>
+                            <a class="btn sc-btn-primary sc-icon-btn" asp-controller="Account" asp-action="Login" aria-label="@SharedResource.Login" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@SharedResource.Login">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    @if (isFullWidth)
+    {
+        <main role="main" class="sc-main-full">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    <footer class="sc-footer">
+        <div class="container">
+            &copy; 2026 - @SharedResource.AppName
+        </div>
+    </footer>
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content sc-card sc-modal p-4 text-center">
+                <div class="sc-modal-icon mx-auto mb-3">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <p id="confirmMessage" class="mb-4"></p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn sc-btn-outline sc-icon-btn" data-bs-dismiss="modal" aria-label="@SharedResource.CancelLabel" title="@SharedResource.CancelLabel">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                    <button type="button" id="confirmOk" class="btn sc-btn-outline sc-btn-danger sc-icon-btn" aria-label="@SharedResource.ConfirmLabel" title="@SharedResource.ConfirmLabel">
+                        <i class="bi bi-check-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+            // Turn on Bootstrap tooltips for every icon button
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                new bootstrap.Tooltip(el);
+            });
+    </script>
+    <script>
+            // Replaces the browser confirm box: any form with data-confirm opens the confirm modal first
+            (function () {
+                var modalElement = document.getElementById("confirmModal");
+                var messageElement = document.getElementById("confirmMessage");
+                var okButton = document.getElementById("confirmOk");
+                var confirmModal = new bootstrap.Modal(modalElement);
+                var pendingForm = null;
+
+                document.addEventListener("submit", function (event) {
+                    var form = event.target;
+                    var message = form.getAttribute("data-confirm");
+
+                    if (!message) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    pendingForm = form;
+                    messageElement.textContent = message;
+                    confirmModal.show();
+                    modalElement.classList.toggle("sc-confirm-success", form.getAttribute("data-confirm-type") === "success");
+                });
+
+                okButton.addEventListener("click", function () {
+                    if (pendingForm) {
+                        var form = pendingForm;
+                        pendingForm = null;
+                        confirmModal.hide();
+                        form.submit();
+                    }
+                });
+            })();
+    </script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        @Html.AntiForgeryToken()
+        <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+        <script>window.scNotif = { empty: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.NoNotificationsYet)) };</script>
+        <script src="~/js/notifications.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

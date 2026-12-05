@@ -1,0 +1,66 @@
+﻿@model SmartClinic.Web.ViewModels.StaffDoctorAppointmentsDetailsViewModel
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Appointments;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <a class="btn sc-btn-outline sc-icon-btn mb-3" asp-controller="StaffAppointments" asp-action="Index" aria-label="@SharedResource.Back" data-bs-toggle="tooltip" title="@SharedResource.Back"><i class="bi bi-arrow-left"></i></a>
+        <div class="sc-card p-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sc-auth-icon sc-doctor-avatar">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" alt="@Model.DoctorName" class="sc-doctor-photo" />
+                    }
+                    else
+                    {
+                        <i class="bi bi-person"></i>
+                    }
+                </div>
+                <div>
+                    <h4 class="mb-0">@Model.DoctorName</h4>
+                    <span class="sc-muted-text">@(isArabic ? Model.SpecialtyNameAr : Model.SpecialtyName)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Appointments.Count == 0)
+    {
+        <div class="sc-card p-4 text-center">
+            <i class="bi bi-calendar-x fs-1 sc-muted-text"></i>
+            <p class="sc-muted-text mt-2 mb-0">@SharedResource.NoAppointmentsYet</p>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var a in Model.Appointments)
+            {
+                <div class="sc-card p-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="sc-auth-icon sc-doctor-avatar" style="width: 40px; height: 40px; font-size: 1rem;">
+                                @(a.PatientFirstName.Length > 0 ? a.PatientFirstName.Substring(0, 1).ToUpper() : "?")
+                            </div>
+                            <strong>@a.PatientFirstName</strong>
+                        </div>
+                        <span class="sc-status-badge status-@a.Status.ToString().ToLower()">@(SharedResource.ResourceManager.GetString("Status_" + a.Status, System.Globalization.CultureInfo.CurrentUICulture) ?? a.Status.ToString())</span>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-4 mt-3 sc-muted-text">
+                        <span><i class="bi bi-calendar3 me-2"></i>@a.AppointmentDate.ToString("ddd"), <span dir="ltr">@a.AppointmentDate.ToString("yyyy-MM-dd")</span></span>
+                        <span><i class="bi bi-clock me-2"></i><span dir="ltr">@a.StartTime.ToString("HH:mm") - @a.EndTime.ToString("HH:mm")</span></span>
+                        <span>
+                            <i class="bi @(a.ConsultationType == ConsultationType.Online ? "bi-camera-video" : "bi-hospital") me-2"></i>@(a.ConsultationType == ConsultationType.Online ? SharedResource.OnlineConsultation : SharedResource.InClinicConsultation)
+                        </span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

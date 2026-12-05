@@ -1,0 +1,516 @@
+﻿/* Full width wrapper used by the home page (the layout skips the container) */
+.sc-main-full {
+    flex: 1;
+    width: 100%;
+}
+
+/* Hero section: the 3D body fills the whole section, the text and the panel sit on top */
+.hm-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    min-height: calc(100vh - 76px);
+    padding: 2rem 5vw;
+    overflow: hidden;
+}
+
+/* Soft glowing orbs behind the content */
+.hm-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+    pointer-events: none;
+    animation: hm-float 9s ease-in-out infinite;
+}
+
+.hm-orb-blue {
+    top: -8%;
+    width: 420px;
+    height: 420px;
+    background: #2f80ed;
+    inset-inline-start: -6%;
+}
+
+.hm-orb-teal {
+    bottom: -10%;
+    width: 380px;
+    height: 380px;
+    background: #14b8a6;
+    inset-inline-end: -4%;
+    animation-delay: -4s;
+}
+
+[data-theme="light"] .hm-orb {
+    opacity: 0.3;
+}
+
+@keyframes hm-float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.08);
+    }
+}
+
+/* The stage covers the whole hero, the canvas inside it fills the stage */
+.hm-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+#bodyCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+    #bodyCanvas:active {
+        cursor: grabbing;
+    }
+
+/* Text column: the first column of the grid, above the canvas */
+.hm-content {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
+    pointer-events: none;
+}
+
+    .hm-content a,
+    .hm-content .btn {
+        pointer-events: auto;
+    }
+
+.hm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sc-accent-text);
+    background: var(--sc-badge-bg);
+    border: 1px solid var(--sc-badge-border);
+    border-radius: 999px;
+}
+
+.hm-title {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+    .hm-title span {
+        background: var(--sc-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+.hm-lead {
+    max-width: 30rem;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    color: var(--sc-text-muted);
+}
+
+.hm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+    .hm-actions .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.5rem;
+        font-weight: 600;
+        border-radius: 999px;
+    }
+
+/* Results panel: the third column, on the other side of the body */
+.hm-panel {
+    position: relative;
+    z-index: 3;
+    grid-column: 3;
+    grid-row: 1;
+    width: 100%;
+    max-height: min(70vh, 620px);
+    padding: 1.25rem;
+    overflow-y: auto;
+    background: var(--sc-surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--sc-border);
+    border-radius: 1rem;
+    box-shadow: var(--sc-glow-soft);
+    scrollbar-width: thin;
+    scrollbar-color: var(--sc-border) transparent;
+    animation: hm-panel-fade 0.35s ease;
+}
+
+    .hm-panel[hidden] {
+        display: none;
+    }
+
+@keyframes hm-panel-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.hm-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.hm-panel-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.hm-panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hm-panel-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    color: var(--sc-text);
+    text-decoration: none;
+    background: var(--sc-badge-bg);
+    border: 1px solid var(--sc-badge-border);
+    border-radius: 0.7rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .hm-panel-item:hover {
+        color: var(--sc-text);
+        transform: translateX(3px);
+        box-shadow: var(--sc-glow-soft);
+    }
+
+    .hm-panel-item i {
+        color: var(--sc-accent-text);
+    }
+
+/* Small hint at the bottom center of the hero */
+.hm-hint {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--sc-text-muted);
+    white-space: nowrap;
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+/* Small screens: one column, the body stays behind the text */
+@media (max-width: 991px) {
+    .hm-hero {
+        grid-template-columns: 1fr;
+        align-content: start;
+        text-align: center;
+    }
+
+    .hm-stage {
+        position: relative;
+        grid-row: 1;
+        height: 55vh;
+        inset: auto;
+    }
+
+    .hm-content,
+    .hm-panel {
+        grid-column: 1;
+        grid-row: auto;
+        pointer-events: auto;
+    }
+
+    .hm-lead {
+        margin-inline: auto;
+    }
+
+    .hm-actions {
+        justify-content: center;
+    }
+}
+
+
+/* Hotspots: pulsing dots placed on the body regions by home3d.js */
+.hm-hotspot {
+    position: absolute;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    cursor: pointer;
+    background: #14b8a6;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(20, 184, 166, 0.9);
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+    .hm-hotspot::after {
+        position: absolute;
+        inset: -8px;
+        content: "";
+        border: 2px solid #14b8a6;
+        border-radius: 50%;
+        opacity: 0;
+        animation: hm-hotspot-ring 2s ease-out infinite;
+    }
+
+    .hm-hotspot:hover {
+        transform: scale(1.35);
+    }
+
+    .hm-hotspot.is-active {
+        background: #2f80ed;
+        box-shadow: 0 0 14px rgba(47, 128, 237, 0.95);
+    }
+
+    .hm-hotspot.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+@keyframes hm-hotspot-ring {
+    0% {
+        opacity: 0.9;
+        transform: scale(0.6);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+
+
+/* Model credit required by the CC BY license, bottom corner of the hero */
+.hm-credit {
+    position: absolute;
+    bottom: 0.3rem;
+    inset-inline-end: 1rem;
+    z-index: 2;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    color: var(--sc-text-muted);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Small screens: the hint and the credit go back to normal flow under the buttons so they do not overlap */
+@media (max-width: 991px) {
+    .hm-hint,
+    .hm-credit {
+        position: static;
+        inset: auto;
+        justify-self: center;
+        transform: none;
+        margin-top: 0.5rem;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+/* Small screens: the results panel opens as a bottom sheet so it is visible right away */
+@media (max-width: 991px) {
+    .hm-panel {
+        position: fixed;
+        inset: auto 0.75rem 0.75rem 0.75rem;
+        z-index: 1050;
+        width: auto;
+        max-height: 40vh;
+    }
+}
+
+/* Loading placeholder shown in the stage until the 3D model is ready */
+.hm-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+    .hm-loader.is-done {
+        opacity: 0;
+    }
+
+.hm-loader-body {
+    height: min(60vh, 420px);
+    fill: var(--sc-accent);
+    opacity: 0.25;
+    animation: hm-loader-pulse 1.6s ease-in-out infinite;
+}
+
+.hm-loader-bar {
+    width: 160px;
+    height: 4px;
+    overflow: hidden;
+    background: var(--sc-border);
+    border-radius: 999px;
+}
+
+    .hm-loader-bar span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--sc-gradient);
+        border-radius: 999px;
+        transition: width 0.25s ease;
+    }
+
+@keyframes hm-loader-pulse {
+    0%, 100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Animated counters under the hero buttons */
+.hm-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.hm-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    background: var(--sc-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--sc-border);
+    border-radius: 1rem;
+    box-shadow: var(--sc-glow-soft);
+    text-align: start;
+}
+
+    .hm-stat > i {
+        font-size: 1.5rem;
+        color: var(--sc-accent-text);
+    }
+
+    .hm-stat strong {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .hm-stat span {
+        font-size: 0.8rem;
+        color: var(--sc-text-muted);
+    }
+
+@media (max-width: 991px) {
+    .hm-stats {
+        justify-content: center;
+    }
+}
+
+/* Entrance animation for the hero text, each element comes in after the previous one */
+.hm-eyebrow,
+.hm-title,
+.hm-lead,
+.hm-actions,
+.hm-stats {
+    opacity: 0;
+    animation: hm-rise 0.7s ease forwards;
+}
+
+.hm-eyebrow {
+    animation-delay: 0.1s;
+}
+
+.hm-title {
+    animation-delay: 0.25s;
+}
+
+.hm-lead {
+    animation-delay: 0.4s;
+}
+
+.hm-actions {
+    animation-delay: 0.55s;
+}
+
+.hm-stats {
+    animation-delay: 0.7s;
+}
+
+@keyframes hm-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect users who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .hm-eyebrow,
+    .hm-title,
+    .hm-lead,
+    .hm-actions,
+    .hm-stats {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+/* The credit link must stay clickable even though the credit text ignores the pointer */
+.hm-credit a {
+    pointer-events: auto;
+    color: inherit;
+    text-decoration: underline;
+}

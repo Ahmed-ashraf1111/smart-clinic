@@ -1,0 +1,96 @@
+﻿@using SmartClinic.Web.Resources
+@model SmartClinic.Web.ViewModels.RegisterPatientViewModel
+@{
+    ViewData["Title"] = SharedResource.Register;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-7">
+        <div class="sc-card p-4 p-md-5 mt-4 mb-4">
+            <div class="sc-switch">
+                <a class="active" asp-action="RegisterPatient">@SharedResource.Patient</a>
+                <a asp-action="RegisterDoctor">@SharedResource.Doctor</a>
+            </div>
+
+            <div class="text-center mb-4">
+                <div class="sc-auth-icon mx-auto mb-3">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h2 class="mb-1">@SharedResource.Register</h2>
+                <p class="sc-text-muted mb-0">@SharedResource.RegisterPatientSubtitle</p>
+            </div>
+
+            <form asp-action="RegisterPatient" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-person"></i>
+                            <input asp-for="FullName" class="form-control sc-input" />
+                        </div>
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-envelope"></i>
+                            <input asp-for="Email" class="form-control sc-input" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-telephone"></i>
+                            <input asp-for="PhoneNumber" class="form-control sc-input" />
+                        </div>
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DateOfBirth" class="form-label"></label>
+                        <div class="sc-input-group">
+                            
+                            <input asp-for="DateOfBirth" class="form-control sc-input" />
+                        </div>
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-lock"></i>
+                            <input asp-for="Password" class="form-control sc-input" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-shield-lock"></i>
+                            <input asp-for="ConfirmPassword" class="form-control sc-input" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn sc-btn-primary w-100 py-2 mt-2">
+                    <i class="bi bi-person-check me-1"></i> @SharedResource.Register
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="sc-text-muted me-1">@SharedResource.HaveAccount</span><a class="sc-link-strong" asp-action="Login">@SharedResource.Login</a>
+            </div>
+        </div>
+    </div>
+</div>

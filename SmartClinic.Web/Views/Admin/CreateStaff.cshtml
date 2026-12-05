@@ -1,0 +1,77 @@
+﻿@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+@model SmartClinic.Web.ViewModels.CreateStaffViewModel
+@{
+    ViewData["Title"] = SharedResource.CreateStaffTip;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="sc-card p-4 mt-4 mb-4">
+            <div class="d-flex justify-content-center mb-3">
+                <div class="sc-auth-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+            </div>
+
+            <h2 class="mb-1 text-center">@SharedResource.CreateStaffTip</h2>
+            <p class="sc-text-muted text-center mb-4">@SharedResource.CreateStaffSubtitle</p>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="sc-alert">@TempData["Success"]</div>
+            }
+
+            <form asp-action="CreateStaff" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-person"></i>
+                        <input asp-for="FullName" class="form-control sc-input" />
+                    </div>
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email" class="form-control sc-input" autocomplete="off" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TemporaryPassword" class="form-label"></label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-key"></i>
+                        <input asp-for="TemporaryPassword" class="form-control sc-input" autocomplete="new-password" />
+                    </div>
+                    <span asp-validation-for="TemporaryPassword" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="sc-section-title">@SharedResource.StaffPermissionsColumn</div>
+                    <div class="row g-2">
+                        @foreach (var permission in Permissions.All)
+                        {
+                            <div class="col-sm-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           name="SelectedPermissions" value="@permission" id="perm_@permission" />
+                                    <label class="form-check-label" for="perm_@permission">@(SharedResource.ResourceManager.GetString("Permission_" + permission, System.Globalization.CultureInfo.CurrentUICulture) ?? permission)</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <button type="submit" class="btn sc-btn-primary w-100">
+                    <i class="bi bi-person-plus me-1"></i> @SharedResource.CreateStaffTip
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

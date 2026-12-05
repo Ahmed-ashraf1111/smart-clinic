@@ -1,0 +1,168 @@
+﻿@model SmartClinic.Web.ViewModels.AddClinicViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.AddClinicTip;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="sc-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="sc-auth-icon mx-auto mb-3">
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                    <h3 class="mb-1">@SharedResource.AddClinicTip</h3>
+                    <p class="sc-muted-text mb-0">@SharedResource.AddClinicSubtitle</p>
+                </div>
+
+                <form asp-action="AddClinic" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="City" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-geo-alt"></i>
+                            <input asp-for="City" class="form-control sc-input" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+
+                    <div id="cityResults" class="mb-3 d-none">
+                        <p class="sc-muted-text mb-2">@SharedResource.CityClinicsHint</p>
+                        <div id="cityResultsList" class="d-grid gap-2"></div>
+                        <p class="sc-muted-text mt-2 mb-0">@SharedResource.NotInListHint</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-hospital"></i>
+                            <input asp-for="Name" class="form-control sc-input" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-signpost"></i>
+                            <input asp-for="Address" class="form-control sc-input" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <div class="sc-input-group">
+                            <i class="bi bi-telephone"></i>
+                            <input asp-for="Phone" class="form-control sc-input" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a asp-action="Clinics" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.Back">
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <button type="submit" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.SaveClinicTip">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <form id="joinForm" asp-action="JoinClinic" method="post" class="d-none">
+                    <input type="hidden" name="clinicId" id="joinClinicId" />
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.scClinic = { doctors: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedResource.DoctorsCountUnit)) };
+    </script>
+    <script>
+        const cityInput = document.getElementById("City");
+        const resultsBox = document.getElementById("cityResults");
+        const resultsList = document.getElementById("cityResultsList");
+        const joinForm = document.getElementById("joinForm");
+        const joinClinicId = document.getElementById("joinClinicId");
+        const cityUrl = "@Url.Action("CityClinics", "Doctor")";
+
+        let timer = null;
+
+        // Builds one clickable card for a clinic that already exists
+        function buildClinicCard(clinic) {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "sc-card p-3 w-100 text-start text-reset d-block";
+
+            const title = document.createElement("div");
+            title.className = "fw-semibold";
+            title.textContent = clinic.name;
+
+            const address = document.createElement("div");
+            address.className = "sc-muted-text";
+            address.textContent = clinic.address + ", " + clinic.city;
+
+            const count = document.createElement("div");
+            count.className = "sc-muted-text";
+            count.textContent = clinic.doctorsCount + " " + ((window.scClinic && window.scClinic.doctors) || "doctor(s)");
+
+            card.appendChild(title);
+            card.appendChild(address);
+            card.appendChild(count);
+
+            card.addEventListener("click", function () {
+                joinClinicId.value = clinic.id;
+                joinForm.submit();
+            });
+
+            return card;
+        }
+
+        // Asks the server for the clinics of the typed city
+        async function loadCityClinics() {
+            const city = cityInput.value.trim();
+
+            if (city.length === 0) {
+                resultsBox.classList.add("d-none");
+                resultsList.innerHTML = "";
+                return;
+            }
+
+            try {
+                const response = await fetch(cityUrl + "?city=" + encodeURIComponent(city));
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const clinics = await response.json();
+                resultsList.innerHTML = "";
+
+                if (clinics.length === 0) {
+                    resultsBox.classList.add("d-none");
+                    return;
+                }
+
+                clinics.forEach(function (clinic) {
+                    resultsList.appendChild(buildClinicCard(clinic));
+                });
+
+                resultsBox.classList.remove("d-none");
+            } catch (error) {
+                console.error("Could not load the clinics of the city", error);
+            }
+        }
+
+        // Wait a short time after typing before calling the server
+        cityInput.addEventListener("input", function () {
+            clearTimeout(timer);
+            timer = setTimeout(loadCityClinics, 400);
+        });
+    </script>
+}

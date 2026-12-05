@@ -1,0 +1,78 @@
+﻿@model SmartClinic.Web.ViewModels.AppointmentItemViewModel
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+}
+
+<div class="sc-card p-4">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+        <div>
+            <h6 class="mb-1">@Model.DoctorName</h6>
+            <span class="sc-muted-text">@specialty</span>
+        </div>
+        <span class="sc-status-badge status-@Model.Status.ToString().ToLower()">@(SharedResource.ResourceManager.GetString("Status_" + Model.Status, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.Status.ToString())</span>
+    </div>
+
+    <hr />
+
+    <div class="mb-2">
+        <i class="bi bi-calendar-event me-2 sc-muted-text"></i>@Model.AppointmentDate.ToString("dddd"), <span dir="ltr">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>
+    </div>
+    <div class="mb-2">
+        <i class="bi bi-clock me-2 sc-muted-text"></i><span dir="ltr">@Model.StartTime.ToString("HH:mm") - @Model.EndTime.ToString("HH:mm")</span>
+    </div>
+    <div class="mb-2">
+        @if (Model.ConsultationType == ConsultationType.Online)
+        {
+            <i class="bi bi-camera-video me-2 sc-muted-text"></i><span>@SharedResource.OnlineConsultation</span>
+        }
+        else
+        {
+            <i class="bi bi-hospital me-2 sc-muted-text"></i><span>@Model.ClinicName</span>
+        }
+    </div>
+    <div>
+        <i class="bi bi-cash me-2 sc-muted-text"></i><span dir="ltr">@Model.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) @SharedResource.CurrencyUnit</span>
+    </div>
+    @if (Model.CanReview)
+    {
+        <div class="d-flex justify-content-end mt-3">
+            <a asp-controller="Reviews" asp-action="Create" asp-route-id="@Model.Id" class="btn sc-btn-outline sc-btn-rate sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.RateDoctor">
+                <i class="bi bi-star"></i>
+            </a>
+        </div>
+    }
+    @if (Model.CanComplain)
+    {
+        <div class="d-flex justify-content-end mt-3">
+            <a asp-controller="Complaints" asp-action="Create" asp-route-id="@Model.Id" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.SendComplaint">
+                <i class="bi bi-flag"></i>
+            </a>
+        </div>
+    }
+
+    @if (Model.ComplaintState != null)
+    {
+        <div class="mt-3">
+            <span class="sc-badge">@(SharedResource.ResourceManager.GetString("ComplaintStatus_" + Model.ComplaintState, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.ComplaintState.ToString())</span>
+            @if (!string.IsNullOrEmpty(Model.ComplaintResponse))
+            {
+                <p class="sc-muted-text small mt-2 mb-0" style="white-space: pre-wrap;">@Model.ComplaintResponse</p>
+            }
+        </div>
+    }
+
+    @if (Model.CanCancel)
+    {
+        <div class="d-flex justify-content-end mt-3">
+            <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" data-confirm="@SharedResource.CancelAppointmentConfirm">
+                <button type="submit" class="btn sc-btn-outline sc-btn-danger sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.CancelAppointment">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </form>
+        </div>
+    }
+</div>

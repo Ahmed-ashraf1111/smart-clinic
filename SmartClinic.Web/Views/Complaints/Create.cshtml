@@ -1,0 +1,54 @@
+﻿@model SmartClinic.Web.ViewModels.ComplaintFormViewModel
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.SendComplaint;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="sc-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sc-auth-icon sc-doctor-avatar">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">@Model.DoctorName</h5>
+                        <span class="sc-muted-text">@specialty</span>
+                        <div class="sc-muted-text small mt-1">
+                            <i class="bi bi-calendar-event me-1"></i>@Model.AppointmentDate.ToString("dddd"), <span dir="ltr">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-controller="Complaints" asp-action="Create" method="post">
+                <input type="hidden" asp-for="AppointmentId" />
+
+                <div class="sc-card p-4">
+                    <label for="Subject" class="form-label">@SharedResource.ComplaintSubject</label>
+                    <input asp-for="Subject" class="form-control sc-input" maxlength="100" />
+                    <span asp-validation-for="Subject" class="text-danger small d-block"></span>
+
+                    <label for="Description" class="form-label mt-4">@SharedResource.ComplaintDescription</label>
+                    <textarea asp-for="Description" class="form-control sc-input" rows="6" maxlength="1000"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <a asp-controller="Booking" asp-action="MyAppointments" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.Back">
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <button type="submit" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.SendComplaintAction">
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

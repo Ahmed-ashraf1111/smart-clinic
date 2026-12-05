@@ -1,0 +1,54 @@
+﻿@using SmartClinic.Web.Resources
+@model SmartClinic.Web.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = SharedResource.Login;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="sc-card p-4 p-md-5 mt-5">
+            <div class="text-center mb-4">
+                <div class="sc-auth-icon mx-auto mb-3">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h2 class="mb-1">@SharedResource.Login</h2>
+                <p class="sc-text-muted mb-0">@SharedResource.LoginSubtitle</p>
+            </div>
+
+            <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email" class="form-control sc-input" autocomplete="username" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="sc-input-group">
+                        <i class="bi bi-lock"></i>
+                        <input asp-for="Password" class="form-control sc-input" autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn sc-btn-primary w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> @SharedResource.Login
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="sc-text-muted me-1">@SharedResource.NoAccountYet</span><a asp-controller="Account" asp-action="RegisterPatient" class="sc-link-strong">@SharedResource.Register</a>
+            </div>
+        </div>
+    </div>
+</div>

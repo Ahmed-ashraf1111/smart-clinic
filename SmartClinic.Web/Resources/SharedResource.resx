@@ -1,0 +1,1185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Smart Clinic</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Specialties" xml:space="preserve">
+    <value>Specialties</value>
+  </data>
+  <data name="Doctors" xml:space="preserve">
+    <value>Doctors</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>Sign in to continue to your account</value>
+  </data>
+  <data name="NoAccountYet" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password is required</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>Invalid email or password</value>
+  </data>
+  <data name="AccountDeactivated" xml:space="preserve">
+    <value>Your account is deactivated. Please contact the administrator.</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>Password changed</value>
+  </data>
+  <data name="Patient" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Doctor" xml:space="preserve">
+    <value>Doctor</value>
+  </data>
+  <data name="RegisterPatientSubtitle" xml:space="preserve">
+    <value>Create your account to book appointments</value>
+  </data>
+  <data name="HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="DateOfBirth" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="FullNameRequired" xml:space="preserve">
+    <value>Full name is required</value>
+  </data>
+  <data name="PhoneInvalid" xml:space="preserve">
+    <value>Enter a valid phone number</value>
+  </data>
+  <data name="DateOfBirthRequired" xml:space="preserve">
+    <value>Date of birth is required</value>
+  </data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>Please confirm your password</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>Passwords do not match</value>
+  </data>
+  <data name="RegisterDoctorSubtitle" xml:space="preserve">
+    <value>Join as a doctor, your account will be reviewed before activation</value>
+  </data>
+  <data name="AccountSection" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="ProfessionalSection" xml:space="preserve">
+    <value>Professional</value>
+  </data>
+  <data name="SpecialtyRequired" xml:space="preserve">
+    <value>Please choose a specialty</value>
+  </data>
+  <data name="TitleRequired" xml:space="preserve">
+    <value>Please choose your title</value>
+  </data>
+  <data name="LicenseRequired" xml:space="preserve">
+    <value>License number is required</value>
+  </data>
+  <data name="YearsRange" xml:space="preserve">
+    <value>Years of experience must be between 0 and 60</value>
+  </data>
+  <data name="Specialty" xml:space="preserve">
+    <value>Specialty</value>
+  </data>
+  <data name="DoctorTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="LicenseNumber" xml:space="preserve">
+    <value>License number</value>
+  </data>
+  <data name="YearsOfExperience" xml:space="preserve">
+    <value>Years of experience</value>
+  </data>
+  <data name="Bio" xml:space="preserve">
+    <value>Bio</value>
+  </data>
+  <data name="Title_GeneralPractitioner" xml:space="preserve">
+    <value>General practitioner</value>
+  </data>
+  <data name="Title_Resident" xml:space="preserve">
+    <value>Resident</value>
+  </data>
+  <data name="Title_Specialist" xml:space="preserve">
+    <value>Specialist</value>
+  </data>
+  <data name="Title_Consultant" xml:space="preserve">
+    <value>Consultant</value>
+  </data>
+  <data name="Title_Lecturer" xml:space="preserve">
+    <value>Lecturer</value>
+  </data>
+  <data name="Title_AssistantProfessor" xml:space="preserve">
+    <value>Assistant professor</value>
+  </data>
+  <data name="Title_Professor" xml:space="preserve">
+    <value>Professor</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="ChangePasswordHint" xml:space="preserve">
+    <value>You must change your temporary password before you continue.</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="CurrentPasswordRequired" xml:space="preserve">
+    <value>Current password is required</value>
+  </data>
+  <data name="NewPasswordRequired" xml:space="preserve">
+    <value>New password is required</value>
+  </data>
+  <data name="ConfirmNewPasswordRequired" xml:space="preserve">
+    <value>Please confirm your new password</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>You do not have permission to open this page.</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Staff" xml:space="preserve">
+    <value>Staff</value>
+  </data>
+  <data name="Nav_Requests" xml:space="preserve">
+    <value>Requests</value>
+  </data>
+  <data name="Nav_Reviews" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Nav_Appointments" xml:space="preserve">
+    <value>Appointments</value>
+  </data>
+  <data name="Nav_Complaints" xml:space="preserve">
+    <value>Complaints</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Nav_Doctors" xml:space="preserve">
+    <value>Doctors</value>
+  </data>
+  <data name="Nav_MyProfile" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="Nav_MyClinics" xml:space="preserve">
+    <value>My clinics</value>
+  </data>
+  <data name="Nav_MySchedule" xml:space="preserve">
+    <value>My schedule</value>
+  </data>
+  <data name="Nav_MyAppointments" xml:space="preserve">
+    <value>My appointments</value>
+  </data>
+  <data name="Nav_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Nav_ViewAll" xml:space="preserve">
+    <value>View all</value>
+  </data>
+  <data name="Nav_ToggleTheme" xml:space="preserve">
+    <value>Toggle theme</value>
+  </data>
+  <data name="Nav_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Home_Eyebrow" xml:space="preserve">
+    <value>Smart appointment booking</value>
+  </data>
+  <data name="Home_TitleStart" xml:space="preserve">
+    <value>Find the right doctor,</value>
+  </data>
+  <data name="Home_TitleHighlight" xml:space="preserve">
+    <value>book in seconds</value>
+  </data>
+  <data name="Home_Lead" xml:space="preserve">
+    <value>Click any part of the body and we will show you the matching specialties and the doctors who can help.</value>
+  </data>
+  <data name="Home_FindDoctor" xml:space="preserve">
+    <value>Find a doctor</value>
+  </data>
+  <data name="Home_CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Home_VerifiedDoctors" xml:space="preserve">
+    <value>Verified doctors</value>
+  </data>
+  <data name="Home_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Home_DragToRotate" xml:space="preserve">
+    <value>Drag to rotate</value>
+  </data>
+  <data name="Region_Head" xml:space="preserve">
+    <value>Head</value>
+  </data>
+  <data name="Region_Chest" xml:space="preserve">
+    <value>Chest</value>
+  </data>
+  <data name="Region_Abdomen" xml:space="preserve">
+    <value>Abdomen</value>
+  </data>
+  <data name="Region_Arms" xml:space="preserve">
+    <value>Arms</value>
+  </data>
+  <data name="Region_Legs" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="Region_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Region_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="DoctorsCount" xml:space="preserve">
+    <value>doctor(s)</value>
+  </data>
+  <data name="NoDoctorsYet" xml:space="preserve">
+    <value>No doctors available yet.</value>
+  </data>
+  <data name="YearsUnit" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="NoReviewsYet" xml:space="preserve">
+    <value>No reviews yet</value>
+  </data>
+  <data name="Clinics" xml:space="preserve">
+    <value>Clinics</value>
+  </data>
+  <data name="NoClinicsYet" xml:space="preserve">
+    <value>No clinics yet.</value>
+  </data>
+  <data name="WorkingPeriods" xml:space="preserve">
+    <value>Working periods</value>
+  </data>
+  <data name="NoWorkingPeriodsYet" xml:space="preserve">
+    <value>No working periods available yet.</value>
+  </data>
+  <data name="OnlineConsultation" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="BookAppointmentTip" xml:space="preserve">
+    <value>Book an appointment</value>
+  </data>
+  <data name="OnlyPatientsCanBook" xml:space="preserve">
+    <value>Only patients can book</value>
+  </data>
+  <data name="LoginToBook" xml:space="preserve">
+    <value>Login to book</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="Past" xml:space="preserve">
+    <value>Past</value>
+  </data>
+  <data name="NoUpcomingAppointments" xml:space="preserve">
+    <value>No upcoming appointments.</value>
+  </data>
+  <data name="NoPastAppointments" xml:space="preserve">
+    <value>No past appointments.</value>
+  </data>
+  <data name="Status_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Status_Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Status_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="RateDoctor" xml:space="preserve">
+    <value>Rate doctor</value>
+  </data>
+  <data name="SendComplaint" xml:space="preserve">
+    <value>Send a complaint</value>
+  </data>
+  <data name="CancelAppointment" xml:space="preserve">
+    <value>Cancel appointment</value>
+  </data>
+  <data name="CancelAppointmentConfirm" xml:space="preserve">
+    <value>Cancel this appointment?</value>
+  </data>
+  <data name="ComplaintStatus_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ComplaintStatus_InReview" xml:space="preserve">
+    <value>In review</value>
+  </data>
+  <data name="ComplaintStatus_Resolved" xml:space="preserve">
+    <value>Resolved</value>
+  </data>
+  <data name="ChooseDay" xml:space="preserve">
+    <value>Choose a day</value>
+  </data>
+  <data name="AvailableTimes" xml:space="preserve">
+    <value>Available times</value>
+  </data>
+  <data name="PickDayHint" xml:space="preserve">
+    <value>Pick a day to see the free times.</value>
+  </data>
+  <data name="NotesForDoctor" xml:space="preserve">
+    <value>Notes for the doctor</value>
+  </data>
+  <data name="SelectTimeFirst" xml:space="preserve">
+    <value>Select a time first</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="SlotsLoadFailed" xml:space="preserve">
+    <value>Could not load the times. Try again.</value>
+  </data>
+  <data name="NoFreeTimes" xml:space="preserve">
+    <value>No free times on this day.</value>
+  </data>
+  <data name="BookingTitle" xml:space="preserve">
+    <value>Booking</value>
+  </data>
+  <data name="BookingReceived" xml:space="preserve">
+    <value>Booking received</value>
+  </data>
+  <data name="WaitingForDoctor" xml:space="preserve">
+    <value>Waiting for the doctor to confirm.</value>
+  </data>
+  <data name="BookingCheckInput" xml:space="preserve">
+    <value>Please check the selected time and notes.</value>
+  </data>
+  <data name="BookingDayUnavailable" xml:space="preserve">
+    <value>The selected day is not available.</value>
+  </data>
+  <data name="BookingTimeUnavailable" xml:space="preserve">
+    <value>The selected time is not available.</value>
+  </data>
+  <data name="BookingTimeJustBooked" xml:space="preserve">
+    <value>This time was just booked.</value>
+  </data>
+  <data name="AppointmentCannotCancel" xml:space="preserve">
+    <value>This appointment cannot be cancelled.</value>
+  </data>
+  <data name="AppointmentCancelled" xml:space="preserve">
+    <value>Appointment cancelled.</value>
+  </data>
+  <data name="MarkAllRead" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="NoNotificationsYet" xml:space="preserve">
+    <value>No notifications yet.</value>
+  </data>
+  <data name="RateYourVisit" xml:space="preserve">
+    <value>Rate your visit</value>
+  </data>
+  <data name="YourRating" xml:space="preserve">
+    <value>Your rating</value>
+  </data>
+  <data name="TapStarToRate" xml:space="preserve">
+    <value>Tap a star to rate</value>
+  </data>
+  <data name="Rating_1" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="Rating_2" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Rating_3" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Rating_4" xml:space="preserve">
+    <value>Very good</value>
+  </data>
+  <data name="Rating_5" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="CommentOptional" xml:space="preserve">
+    <value>Comment (optional)</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="SubmitReview" xml:space="preserve">
+    <value>Submit review</value>
+  </data>
+  <data name="RatingRequired" xml:space="preserve">
+    <value>Please choose a rating.</value>
+  </data>
+  <data name="CommentTooLong" xml:space="preserve">
+    <value>The comment cannot be longer than 500 characters.</value>
+  </data>
+  <data name="AlreadyReviewed" xml:space="preserve">
+    <value>You already reviewed this appointment.</value>
+  </data>
+  <data name="ReviewThankYou" xml:space="preserve">
+    <value>Thank you for your review.</value>
+  </data>
+  <data name="ComplaintSubject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="ComplaintDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="SendComplaintAction" xml:space="preserve">
+    <value>Send complaint</value>
+  </data>
+  <data name="SubjectRequired" xml:space="preserve">
+    <value>Please write a subject.</value>
+  </data>
+  <data name="SubjectTooLong" xml:space="preserve">
+    <value>The subject cannot be longer than 100 characters.</value>
+  </data>
+  <data name="DescriptionRequired" xml:space="preserve">
+    <value>Please describe your complaint.</value>
+  </data>
+  <data name="DescriptionTooLong" xml:space="preserve">
+    <value>The description cannot be longer than 1000 characters.</value>
+  </data>
+  <data name="AlreadyComplained" xml:space="preserve">
+    <value>You already sent a complaint about this appointment.</value>
+  </data>
+  <data name="ComplaintSent" xml:space="preserve">
+    <value>Your complaint was sent.</value>
+  </data>
+  <data name="NoAppointmentsYet" xml:space="preserve">
+    <value>No appointments yet.</value>
+  </data>
+  <data name="MarkCompletedConfirm" xml:space="preserve">
+    <value>Mark this appointment as completed?</value>
+  </data>
+  <data name="MarkCompleted" xml:space="preserve">
+    <value>Mark as completed</value>
+  </data>
+  <data name="RejectAppointmentConfirm" xml:space="preserve">
+    <value>Reject this appointment?</value>
+  </data>
+  <data name="RejectAppointment" xml:space="preserve">
+    <value>Reject appointment</value>
+  </data>
+  <data name="ConfirmAppointmentConfirm" xml:space="preserve">
+    <value>Confirm this appointment?</value>
+  </data>
+  <data name="ConfirmAppointment" xml:space="preserve">
+    <value>Confirm appointment</value>
+  </data>
+  <data name="CannotConfirmAppointment" xml:space="preserve">
+    <value>This appointment cannot be confirmed.</value>
+  </data>
+  <data name="CannotRejectAppointment" xml:space="preserve">
+    <value>This appointment cannot be rejected.</value>
+  </data>
+  <data name="CannotCompleteAppointment" xml:space="preserve">
+    <value>This appointment cannot be completed.</value>
+  </data>
+  <data name="AppointmentConfirmed" xml:space="preserve">
+    <value>Appointment confirmed.</value>
+  </data>
+  <data name="AppointmentRejected" xml:space="preserve">
+    <value>Appointment rejected.</value>
+  </data>
+  <data name="AppointmentCompleted" xml:space="preserve">
+    <value>Appointment completed.</value>
+  </data>
+  <data name="MyClinics" xml:space="preserve">
+    <value>My clinics</value>
+  </data>
+  <data name="ClinicsCountUnit" xml:space="preserve">
+    <value>clinic(s)</value>
+  </data>
+  <data name="AddClinicTip" xml:space="preserve">
+    <value>Add clinic</value>
+  </data>
+  <data name="NoClinicsAddedYet" xml:space="preserve">
+    <value>You have not added any clinic yet.</value>
+  </data>
+  <data name="EditClinicTip" xml:space="preserve">
+    <value>Edit clinic</value>
+  </data>
+  <data name="ClinicSharedTip" xml:space="preserve">
+    <value>Shared with other doctors</value>
+  </data>
+  <data name="LeaveClinicConfirm" xml:space="preserve">
+    <value>Leave this clinic?</value>
+  </data>
+  <data name="LeaveClinicTip" xml:space="preserve">
+    <value>Leave clinic</value>
+  </data>
+  <data name="DoctorsCountUnit" xml:space="preserve">
+    <value>doctor(s)</value>
+  </data>
+  <data name="AlreadyInClinic" xml:space="preserve">
+    <value>You are already in this clinic.</value>
+  </data>
+  <data name="ClinicExistedAdded" xml:space="preserve">
+    <value>This clinic already existed, you were added to it.</value>
+  </data>
+  <data name="ClinicAdded" xml:space="preserve">
+    <value>Clinic added.</value>
+  </data>
+  <data name="ClinicNotFound" xml:space="preserve">
+    <value>This clinic was not found.</value>
+  </data>
+  <data name="AddedToClinic" xml:space="preserve">
+    <value>You were added to the clinic.</value>
+  </data>
+  <data name="DeleteSchedulesFirst" xml:space="preserve">
+    <value>Delete your schedules in this clinic first.</value>
+  </data>
+  <data name="LeftClinic" xml:space="preserve">
+    <value>You left the clinic.</value>
+  </data>
+  <data name="ClinicSharedCannotEdit" xml:space="preserve">
+    <value>This clinic is shared with other doctors, so it cannot be edited.</value>
+  </data>
+  <data name="ClinicUpdated" xml:space="preserve">
+    <value>Clinic updated.</value>
+  </data>
+  <data name="ClinicDuplicate" xml:space="preserve">
+    <value>A clinic with the same name, address and city already exists.</value>
+  </data>
+  <data name="AddClinicSubtitle" xml:space="preserve">
+    <value>Type the city first to see the clinics that already exist there</value>
+  </data>
+  <data name="CityClinicsHint" xml:space="preserve">
+    <value>Clinics already in this city, pick one to join it:</value>
+  </data>
+  <data name="NotInListHint" xml:space="preserve">
+    <value>Not in the list? Fill the fields below.</value>
+  </data>
+  <data name="SaveClinicTip" xml:space="preserve">
+    <value>Save clinic</value>
+  </data>
+  <data name="ClinicNameLabel" xml:space="preserve">
+    <value>Clinic name</value>
+  </data>
+  <data name="ClinicAddressLabel" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="ClinicCityLabel" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="ClinicPhoneLabel" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="ClinicFieldRequired" xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="ClinicFieldTooLong" xml:space="preserve">
+    <value>This value is too long.</value>
+  </data>
+  <data name="EditClinicSubtitle" xml:space="preserve">
+    <value>You are the only doctor in this clinic, so you can change its data</value>
+  </data>
+  <data name="SaveChangesTip" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="PeriodsCountUnit" xml:space="preserve">
+    <value>period(s)</value>
+  </data>
+  <data name="AddWorkingPeriodTip" xml:space="preserve">
+    <value>Add working period</value>
+  </data>
+  <data name="NoWorkingPeriodsAdded" xml:space="preserve">
+    <value>You have not added any working period yet.</value>
+  </data>
+  <data name="InactiveBadge" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="DeactivatePeriodTip" xml:space="preserve">
+    <value>Deactivate working period</value>
+  </data>
+  <data name="ActivatePeriodTip" xml:space="preserve">
+    <value>Activate working period</value>
+  </data>
+  <data name="DeletePeriodConfirm" xml:space="preserve">
+    <value>Delete this working period?</value>
+  </data>
+  <data name="DeletePeriodTip" xml:space="preserve">
+    <value>Delete working period</value>
+  </data>
+  <data name="MinutesUnit" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="ChooseOneOfYourClinics" xml:space="preserve">
+    <value>Choose one of your clinics.</value>
+  </data>
+  <data name="SchedulesAdded" xml:space="preserve">
+    <value>Working periods added.</value>
+  </data>
+  <data name="ScheduleNotFound" xml:space="preserve">
+    <value>This working period was not found.</value>
+  </data>
+  <data name="SchedulePeriodHasAppointments" xml:space="preserve">
+    <value>This period has upcoming appointments. Cancel or complete them first.</value>
+  </data>
+  <data name="SchedulePeriodDeleted" xml:space="preserve">
+    <value>Working period deleted.</value>
+  </data>
+  <data name="SchedulePeriodActivated" xml:space="preserve">
+    <value>Working period activated.</value>
+  </data>
+  <data name="SchedulePeriodDeactivated" xml:space="preserve">
+    <value>Working period deactivated.</value>
+  </data>
+  <data name="ScheduleDaysOverlap" xml:space="preserve">
+    <value>These days overlap an existing period:</value>
+  </data>
+  <data name="AddWorkingPeriodTitle" xml:space="preserve">
+    <value>Add working period</value>
+  </data>
+  <data name="AddWorkingPeriodSubtitle" xml:space="preserve">
+    <value>Choose the days, the time and the type of consultation</value>
+  </data>
+  <data name="ScheduleDaysLabel" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="ScheduleConsultationTypeLabel" xml:space="preserve">
+    <value>Consultation type</value>
+  </data>
+  <data name="ScheduleClinicLabel" xml:space="preserve">
+    <value>Clinic</value>
+  </data>
+  <data name="InClinicConsultation" xml:space="preserve">
+    <value>In clinic</value>
+  </data>
+  <data name="NotInAnyClinicYet" xml:space="preserve">
+    <value>You are not in any clinic yet.</value>
+  </data>
+  <data name="AddClinicFirst" xml:space="preserve">
+    <value>Add a clinic first</value>
+  </data>
+  <data name="ChooseClinicOption" xml:space="preserve">
+    <value>Choose a clinic</value>
+  </data>
+  <data name="SaveWorkingPeriodTip" xml:space="preserve">
+    <value>Save working period</value>
+  </data>
+  <data name="ScheduleStartTimeLabel" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="ScheduleEndTimeLabel" xml:space="preserve">
+    <value>End time</value>
+  </data>
+  <data name="ScheduleSlotDurationLabel" xml:space="preserve">
+    <value>Slot duration (minutes)</value>
+  </data>
+  <data name="ScheduleMeetingLinkLabel" xml:space="preserve">
+    <value>Meeting link</value>
+  </data>
+  <data name="SchedulePriceLabel" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="ScheduleSlotRange" xml:space="preserve">
+    <value>The slot duration must be between 10 and 120 minutes.</value>
+  </data>
+  <data name="SchedulePriceRange" xml:space="preserve">
+    <value>The price must be between 0 and 100000.</value>
+  </data>
+  <data name="ScheduleLinkTooLong" xml:space="preserve">
+    <value>The meeting link cannot be longer than 300 characters.</value>
+  </data>
+  <data name="ChooseAtLeastOneDay" xml:space="preserve">
+    <value>Choose at least one day.</value>
+  </data>
+  <data name="EndTimeAfterStart" xml:space="preserve">
+    <value>The end time must be after the start time.</value>
+  </data>
+  <data name="PeriodShorterThanSlot" xml:space="preserve">
+    <value>The period is shorter than one slot.</value>
+  </data>
+  <data name="ChooseAClinicMessage" xml:space="preserve">
+    <value>Choose a clinic.</value>
+  </data>
+  <data name="EnterValidMeetingLink" xml:space="preserve">
+    <value>Enter a valid meeting link.</value>
+  </data>
+  <data name="ChangePhotoTip" xml:space="preserve">
+    <value>Change photo</value>
+  </data>
+  <data name="SaveTip" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ProfileBioTooLong" xml:space="preserve">
+    <value>The bio must be 1000 characters or fewer.</value>
+  </data>
+  <data name="ProfileYearsRequired" xml:space="preserve">
+    <value>Enter your years of experience.</value>
+  </data>
+  <data name="ProfileYearsRange" xml:space="preserve">
+    <value>Years of experience must be between 0 and 60.</value>
+  </data>
+  <data name="ProfileCheckData" xml:space="preserve">
+    <value>Please check the entered data.</value>
+  </data>
+  <data name="ProfileInfoUpdated" xml:space="preserve">
+    <value>Profile information updated.</value>
+  </data>
+  <data name="ProfileChooseImageFirst" xml:space="preserve">
+    <value>Please choose an image first.</value>
+  </data>
+  <data name="ProfileImageTooLarge" xml:space="preserve">
+    <value>The image must be 2 MB or smaller.</value>
+  </data>
+  <data name="ProfileImageTypeNotAllowed" xml:space="preserve">
+    <value>Only JPG, PNG or WEBP images are allowed.</value>
+  </data>
+  <data name="ProfileImageUpdated" xml:space="preserve">
+    <value>Profile image updated.</value>
+  </data>
+  <data name="ApplicationStatusTitle" xml:space="preserve">
+    <value>Application status</value>
+  </data>
+  <data name="ApplicationRejectedTitle" xml:space="preserve">
+    <value>Application rejected</value>
+  </data>
+  <data name="ApplicationRejectedText" xml:space="preserve">
+    <value>Your doctor application was not approved. Please contact the administrator for more details.</value>
+  </data>
+  <data name="ApplicationUnderReviewTitle" xml:space="preserve">
+    <value>Application under review</value>
+  </data>
+  <data name="ApplicationUnderReviewText" xml:space="preserve">
+    <value>Your account is waiting for approval. You will be able to use the platform once the administrator confirms your license.</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ApprovalStatus_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="ApprovalStatus_Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="ApprovalStatus_Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Last7DaysTip" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="AppointmentsLast7Days" xml:space="preserve">
+    <value>Appointments in the last 7 days</value>
+  </data>
+  <data name="TodayAppointmentsStat" xml:space="preserve">
+    <value>Today's appointments</value>
+  </data>
+  <data name="PendingAppointmentsStat" xml:space="preserve">
+    <value>Pending appointments</value>
+  </data>
+  <data name="CompletedAppointmentsStat" xml:space="preserve">
+    <value>Completed appointments</value>
+  </data>
+  <data name="AverageRatingStat" xml:space="preserve">
+    <value>Average rating</value>
+  </data>
+  <data name="DoctorRequestsTitle" xml:space="preserve">
+    <value>Doctor requests</value>
+  </data>
+  <data name="NoPendingRequests" xml:space="preserve">
+    <value>No pending requests.</value>
+  </data>
+  <data name="DoctorRequestsNameColumn" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="DoctorRequestsExperienceColumn" xml:space="preserve">
+    <value>Experience</value>
+  </data>
+  <data name="DoctorRequestsRegisteredColumn" xml:space="preserve">
+    <value>Registered</value>
+  </data>
+  <data name="ApproveDoctorTip" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="RejectDoctorTip" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="DoctorApproved" xml:space="preserve">
+    <value>Doctor approved</value>
+  </data>
+  <data name="DoctorRejected" xml:space="preserve">
+    <value>Doctor rejected</value>
+  </data>
+  <data name="DoctorReviewsTitle" xml:space="preserve">
+    <value>Doctor reviews</value>
+  </data>
+  <data name="DoctorReviewsEmpty" xml:space="preserve">
+    <value>No reviews for this doctor yet.</value>
+  </data>
+  <data name="TotalAppointmentsTip" xml:space="preserve">
+    <value>Total appointments</value>
+  </data>
+  <data name="ComplaintsCountUnit" xml:space="preserve">
+    <value>complaint(s)</value>
+  </data>
+  <data name="NoComplaintsHere" xml:space="preserve">
+    <value>No complaints here.</value>
+  </data>
+  <data name="ComplaintDetailsTitle" xml:space="preserve">
+    <value>Complaint</value>
+  </data>
+  <data name="ComplaintReplyLabel" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="ComplaintSaveReplyTip" xml:space="preserve">
+    <value>Save reply</value>
+  </data>
+  <data name="ComplaintReplyTooLong" xml:space="preserve">
+    <value>The reply cannot be longer than 1000 characters.</value>
+  </data>
+  <data name="ComplaintReplyRequired" xml:space="preserve">
+    <value>Please write a reply before resolving the complaint.</value>
+  </data>
+  <data name="ComplaintUpdated" xml:space="preserve">
+    <value>The complaint was updated.</value>
+  </data>
+  <data name="CreateStaffTip" xml:space="preserve">
+    <value>Create staff</value>
+  </data>
+  <data name="NoStaffYet" xml:space="preserve">
+    <value>No staff accounts yet.</value>
+  </data>
+  <data name="StaffNameColumn" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StaffPermissionsColumn" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="StaffActiveBadge" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="StaffInactiveBadge" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="EditStaffTip" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="DeactivateStaffTip" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="ActivateStaffTip" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Permission_ManageDoctors" xml:space="preserve">
+    <value>Manage doctors</value>
+  </data>
+  <data name="Permission_ReviewDoctorRequests" xml:space="preserve">
+    <value>Review doctor requests</value>
+  </data>
+  <data name="Permission_ViewReviews" xml:space="preserve">
+    <value>View reviews</value>
+  </data>
+  <data name="Permission_RespondToComplaints" xml:space="preserve">
+    <value>Respond to complaints</value>
+  </data>
+  <data name="Permission_ManageAppointments" xml:space="preserve">
+    <value>Manage appointments</value>
+  </data>
+  <data name="Permission_ViewReports" xml:space="preserve">
+    <value>View reports</value>
+  </data>
+  <data name="TemporaryPassword" xml:space="preserve">
+    <value>Temporary password</value>
+  </data>
+  <data name="TemporaryPasswordRequired" xml:space="preserve">
+    <value>Temporary password is required</value>
+  </data>
+  <data name="CreateStaffSubtitle" xml:space="preserve">
+    <value>Create a staff account and choose what it can access</value>
+  </data>
+  <data name="EditStaffTitle" xml:space="preserve">
+    <value>Edit staff</value>
+  </data>
+  <data name="EditStaffSubtitle" xml:space="preserve">
+    <value>Change what this staff account can access</value>
+  </data>
+  <data name="CancelLabel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ApprovedDoctorsStat" xml:space="preserve">
+    <value>Approved doctors</value>
+  </data>
+  <data name="PendingDoctorRequestsStat" xml:space="preserve">
+    <value>Pending doctor requests</value>
+  </data>
+  <data name="OpenComplaintsStat" xml:space="preserve">
+    <value>Open complaints</value>
+  </data>
+  <data name="ConfirmedAppointmentsStat" xml:space="preserve">
+    <value>Confirmed appointments</value>
+  </data>
+  <data name="OpenDoctorRequestsTip" xml:space="preserve">
+    <value>Open doctor requests</value>
+  </data>
+  <data name="OpenComplaintsTip" xml:space="preserve">
+    <value>Open complaints</value>
+  </data>
+  <data name="StaffCreated" xml:space="preserve">
+    <value>Staff account created</value>
+  </data>
+  <data name="StaffPermissionsUpdated" xml:space="preserve">
+    <value>Staff permissions updated</value>
+  </data>
+  <data name="StaffActivated" xml:space="preserve">
+    <value>Staff account activated</value>
+  </data>
+  <data name="StaffDeactivated" xml:space="preserve">
+    <value>Staff account deactivated</value>
+  </data>
+  <data name="CancelledAppointmentsStat" xml:space="preserve">
+    <value>Cancelled appointments</value>
+  </data>
+  <data name="TotalComplaintsStat" xml:space="preserve">
+    <value>Total complaints</value>
+  </data>
+  <data name="ReportsDoctorsOverview" xml:space="preserve">
+    <value>Doctors overview</value>
+  </data>
+  <data name="RatingColumn" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="NoApprovedDoctorsYet" xml:space="preserve">
+    <value>No approved doctors yet.</value>
+  </data>
+  <data name="DeactivateDoctorConfirm" xml:space="preserve">
+    <value>Deactivate this doctor account?</value>
+  </data>
+  <data name="ActivateDoctorConfirm" xml:space="preserve">
+    <value>Activate this doctor account?</value>
+  </data>
+  <data name="DoctorAccountActivated" xml:space="preserve">
+    <value>Doctor account activated</value>
+  </data>
+  <data name="DoctorAccountDeactivated" xml:space="preserve">
+    <value>Doctor account deactivated</value>
+  </data>
+  <data name="ConfirmLabel" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Notif_DoctorRequestTitle" xml:space="preserve">
+    <value>New doctor request</value>
+  </data>
+  <data name="Notif_DoctorRequestMessage" xml:space="preserve">
+    <value>{0} registered as a doctor and is waiting for approval.</value>
+  </data>
+  <data name="Notif_NewAppointmentTitle" xml:space="preserve">
+    <value>New appointment</value>
+  </data>
+  <data name="Notif_NewAppointmentMessage" xml:space="preserve">
+    <value>New booking on {0} at {1}.</value>
+  </data>
+  <data name="Notif_AppointmentCancelledTitle" xml:space="preserve">
+    <value>Appointment cancelled</value>
+  </data>
+  <data name="Notif_AppointmentCancelledMessage" xml:space="preserve">
+    <value>Booking on {0} at {1} was cancelled by the patient.</value>
+  </data>
+  <data name="Notif_NewComplaintTitle" xml:space="preserve">
+    <value>New complaint</value>
+  </data>
+  <data name="Notif_NewComplaintMessage" xml:space="preserve">
+    <value>{0} sent a complaint: {1}</value>
+  </data>
+  <data name="Notif_LowRatingTitle" xml:space="preserve">
+    <value>Low doctor rating</value>
+  </data>
+  <data name="Notif_LowRatingMessage" xml:space="preserve">
+    <value>{0} has an average rating of {1} from {2} reviews.</value>
+  </data>
+  <data name="Notif_ComplaintResolvedTitle" xml:space="preserve">
+    <value>Complaint update</value>
+  </data>
+  <data name="Notif_ComplaintResolvedMessage" xml:space="preserve">
+    <value>Your complaint "{0}" was resolved.</value>
+  </data>
+  <data name="Notif_ComplaintUpdatedMessage" xml:space="preserve">
+    <value>Your complaint "{0}" was updated.</value>
+  </data>
+  <data name="Notif_AppointmentConfirmedTitle" xml:space="preserve">
+    <value>Appointment confirmed</value>
+  </data>
+  <data name="Notif_AppointmentConfirmedMessage" xml:space="preserve">
+    <value>Your appointment on {0} at {1} was confirmed.</value>
+  </data>
+  <data name="Notif_AppointmentRejectedTitle" xml:space="preserve">
+    <value>Appointment rejected</value>
+  </data>
+  <data name="Notif_AppointmentRejectedMessage" xml:space="preserve">
+    <value>Your appointment on {0} at {1} was rejected.</value>
+  </data>
+  <data name="Notif_AppointmentCompletedTitle" xml:space="preserve">
+    <value>Appointment completed</value>
+  </data>
+  <data name="Notif_AppointmentCompletedMessage" xml:space="preserve">
+    <value>Your appointment on {0} at {1} was marked as completed.</value>
+  </data>
+  <data name="Notif_ComplaintUpdatedTitle" xml:space="preserve">
+    <value>Complaint update</value>
+  </data>
+  <data name="CurrencyUnit" xml:space="preserve">
+    <value>EGP</value>
+  </data>
+</root>

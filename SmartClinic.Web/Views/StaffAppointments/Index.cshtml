@@ -1,0 +1,58 @@
+﻿@model List<SmartClinic.Web.ViewModels.StaffDoctorAppointmentsViewModel>
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Appointments;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <h3 class="mb-1">@SharedResource.Nav_Appointments</h3>
+        <span class="sc-muted-text">@Model.Count @SharedResource.DoctorsCountUnit</span>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="sc-card p-4 text-center">
+            <i class="bi bi-person-x fs-1 sc-muted-text"></i>
+            <p class="sc-muted-text mt-2 mb-0">@SharedResource.NoDoctorsYet</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var d in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="StaffAppointments" asp-action="Details" asp-route-id="@d.DoctorId" aria-label="@d.DoctorName" class="sc-card sc-doctor-card p-4 h-100 d-block text-decoration-none text-reset">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="sc-auth-icon sc-doctor-avatar">
+                                @if (!string.IsNullOrEmpty(d.ProfileImageUrl))
+                                {
+                                    <img src="@d.ProfileImageUrl" alt="@d.DoctorName" class="sc-doctor-photo" />
+                                }
+                                else
+                                {
+                                    <i class="bi bi-person"></i>
+                                }
+                            </div>
+                            <div>
+                                <h5 class="mb-0">@d.DoctorName</h5>
+                                <span class="sc-muted-text">@(isArabic ? d.SpecialtyNameAr : d.SpecialtyName)</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <span data-bs-toggle="tooltip" title="@SharedResource.PendingAppointmentsStat">
+                                <i class="bi bi-hourglass-split me-2" style="color: var(--sc-warning);"></i>@d.PendingCount
+                            </span>
+                            <span class="sc-muted-text" data-bs-toggle="tooltip" title="@SharedResource.TotalAppointmentsTip">
+                                <i class="bi bi-calendar-check me-2"></i>@d.TotalCount
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+</div>

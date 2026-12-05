@@ -1,0 +1,85 @@
+﻿@model List<SmartClinic.Web.ViewModels.DoctorClinicViewModel>
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.MyClinics;
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <h3 class="mb-1">@SharedResource.MyClinics</h3>
+            <span class="sc-muted-text">@Model.Count @SharedResource.ClinicsCountUnit</span>
+        </div>
+        <a asp-action="AddClinic" class="btn sc-btn-primary sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.AddClinicTip">
+            <i class="bi bi-plus-lg"></i>
+        </a>
+    </div>
+
+    @if (TempData["ClinicMessage"] != null)
+    {
+        <div class="sc-alert mb-4">@TempData["ClinicMessage"]</div>
+    }
+
+    @if (TempData["ClinicError"] != null)
+    {
+        <div class="sc-alert mb-4">@TempData["ClinicError"]</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="sc-card p-4 text-center">
+            <i class="bi bi-hospital fs-1 sc-muted-text"></i>
+            <p class="sc-muted-text mt-2 mb-0">@SharedResource.NoClinicsAddedYet</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var c in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="sc-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="mb-0">@c.Name</h5>
+                            <div class="d-flex gap-2">
+                                @if (c.DoctorsCount == 1)
+                                {
+                                    <a asp-action="EditClinic" asp-route-id="@c.Id" class="btn sc-btn-outline sc-btn-edit sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.EditClinicTip">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="d-inline-block" data-bs-toggle="tooltip" title="@SharedResource.ClinicSharedTip">
+                                        <button type="button" class="btn sc-btn-outline sc-icon-btn" disabled style="pointer-events: none;">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                    </span>
+                                }
+                                <form asp-action="LeaveClinic" method="post" class="m-0" data-confirm="@SharedResource.LeaveClinicConfirm">
+                                    <input type="hidden" name="clinicId" value="@c.Id" />
+                                    <button type="submit" class="btn sc-btn-outline sc-btn-danger sc-icon-btn" data-bs-toggle="tooltip" title="@SharedResource.LeaveClinicTip">
+                                        <i class="bi bi-box-arrow-right"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <i class="bi bi-geo-alt me-2 sc-muted-text"></i>@c.Address, @c.City
+                        </div>
+                        @if (!string.IsNullOrEmpty(c.Phone))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-telephone me-2 sc-muted-text"></i>@c.Phone
+                            </div>
+                        }
+                        <div>
+                            <i class="bi bi-people me-2 sc-muted-text"></i>@c.DoctorsCount @SharedResource.DoctorsCountUnit
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

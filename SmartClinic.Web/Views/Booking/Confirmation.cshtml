@@ -1,0 +1,69 @@
+﻿@model SmartClinic.Web.ViewModels.BookingConfirmationViewModel
+@using SmartClinic.Web.Models
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.BookingTitle;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var specialty = isArabic && !string.IsNullOrEmpty(Model.SpecialtyNameAr) ? Model.SpecialtyNameAr : Model.SpecialtyName;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="sc-card p-4 text-center">
+                <div class="sc-auth-icon mx-auto mb-3">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <h4 class="mb-1">@SharedResource.BookingReceived</h4>
+                <p class="sc-muted-text mb-4">@SharedResource.WaitingForDoctor</p>
+
+                <div class="text-start">
+                    <div class="mb-2">
+                        <i class="bi bi-person me-2 sc-muted-text"></i>@Model.DoctorName
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-heart-pulse me-2 sc-muted-text"></i>@specialty
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-calendar-event me-2 sc-muted-text"></i>@Model.AppointmentDate.ToString("dddd"), <span dir="ltr">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-clock me-2 sc-muted-text"></i><span dir="ltr">@Model.StartTime.ToString("HH:mm") - @Model.EndTime.ToString("HH:mm")</span>
+                    </div>
+                    <div class="mb-2">
+                        @if (Model.ConsultationType == ConsultationType.Online)
+                        {
+                            <i class="bi bi-camera-video me-2 sc-muted-text"></i><span>@SharedResource.OnlineConsultation</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-hospital me-2 sc-muted-text"></i><span>@Model.ClinicName - @Model.ClinicAddress</span>
+                        }
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-cash me-2 sc-muted-text"></i><span dir="ltr">@Model.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) @SharedResource.CurrencyUnit</span>
+                    </div>
+                    <div class="mb-2">
+                        <span class="sc-status-badge status-@Model.Status.ToString().ToLower()">@(SharedResource.ResourceManager.GetString("Status_" + Model.Status, System.Globalization.CultureInfo.CurrentUICulture) ?? Model.Status.ToString())</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.PatientNotes))
+                    {
+                        <hr />
+                        <div>
+                            <i class="bi bi-chat-left-text me-2 sc-muted-text"></i>@Model.PatientNotes
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn sc-btn-outline sc-icon-btn" data-bs-toggle="tooltip" data-bs-title="@SharedResource.Home">
+                        <i class="bi bi-house"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

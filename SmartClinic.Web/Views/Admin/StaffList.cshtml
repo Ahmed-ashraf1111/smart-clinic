@@ -1,0 +1,85 @@
+﻿@model List<SmartClinic.Web.ViewModels.StaffListItemViewModel>
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Nav_Staff;
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">@SharedResource.Nav_Staff</h2>
+        <a asp-action="CreateStaff" class="btn sc-btn-primary">
+            <i class="bi bi-person-plus me-1"></i> @SharedResource.CreateStaffTip
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="sc-alert">@TempData["Success"]</div>
+    }
+
+    <div class="sc-card p-3">
+        @if (Model.Count == 0)
+        {
+            <p class="mb-0 sc-text-muted">@SharedResource.NoStaffYet</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@SharedResource.StaffNameColumn</th>
+                            <th>@SharedResource.Email</th>
+                            <th>@SharedResource.StaffPermissionsColumn</th>
+                            <th>@SharedResource.StatusLabel</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var staff in Model)
+                        {
+                            <tr>
+                                <td>@staff.FullName</td>
+                                <td>@staff.Email</td>
+                                <td>
+                                    @foreach (var permission in staff.Permissions)
+                                    {
+                                        <span class="sc-badge me-1">@(SharedResource.ResourceManager.GetString("Permission_" + permission, System.Globalization.CultureInfo.CurrentUICulture) ?? permission)</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (staff.IsActive)
+                                    {
+                                        <span class="sc-status sc-status-active">@SharedResource.StaffActiveBadge</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sc-status sc-status-inactive">@SharedResource.StaffInactiveBadge</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a asp-action="EditStaff" asp-route-id="@staff.Id"
+                                           class="btn sc-btn-outline sc-icon-btn"
+                                           title="@SharedResource.EditStaffTip" aria-label="@SharedResource.EditStaffTip">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form asp-action="ToggleStaffActive" method="post" class="m-0">
+                                            <input type="hidden" name="id" value="@staff.Id" />
+                                            <button type="submit" class="btn sc-btn-outline sc-icon-btn"
+                                                    title="@(staff.IsActive ? SharedResource.DeactivateStaffTip : SharedResource.ActivateStaffTip)"
+                                                    aria-label="@(staff.IsActive ? SharedResource.DeactivateStaffTip : SharedResource.ActivateStaffTip)">
+                                                <i class="bi @(staff.IsActive ? "bi-slash-circle text-danger" : "bi-check-circle text-success")"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

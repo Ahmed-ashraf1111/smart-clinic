@@ -1,0 +1,74 @@
+﻿@model List<SmartClinic.Web.ViewModels.ManageDoctorItemViewModel>
+@using SmartClinic.Web.Resources
+
+@{
+    ViewData["Title"] = SharedResource.Permission_ManageDoctors;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">@SharedResource.Permission_ManageDoctors</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="sc-alert">@TempData["Success"]</div>
+    }
+
+    <div class="sc-card p-3">
+        @if (Model.Count == 0)
+        {
+            <p class="mb-0 sc-text-muted">@SharedResource.NoApprovedDoctorsYet</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@SharedResource.StaffNameColumn</th>
+                            <th>@SharedResource.Email</th>
+                            <th>@SharedResource.Specialty</th>
+                            <th>@SharedResource.RatingColumn</th>
+                            <th>@SharedResource.StatusLabel</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doctor in Model)
+                        {
+                            <tr>
+                                <td>@doctor.FullName</td>
+                                <td>@doctor.Email</td>
+                                <td>@(isArabic && !string.IsNullOrEmpty(doctor.SpecialtyNameAr) ? doctor.SpecialtyNameAr : doctor.SpecialtyName)</td>
+                                <td><span dir="ltr">@doctor.AverageRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) (@doctor.ReviewsCount)</span></td>
+                                <td>
+                                    @if (doctor.IsActive)
+                                    {
+                                        <span class="sc-status sc-status-active">@SharedResource.StaffActiveBadge</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sc-status sc-status-inactive">@SharedResource.StaffInactiveBadge</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <form asp-controller="ManageDoctors" asp-action="ToggleActive" method="post" class="m-0"
+                                          data-confirm="@(doctor.IsActive ? SharedResource.DeactivateDoctorConfirm : SharedResource.ActivateDoctorConfirm)"
+                                          data-confirm-type="@(doctor.IsActive ? "danger" : "success")">
+                                        <input type="hidden" name="userId" value="@doctor.UserId" />
+                                        <button type="submit" class="btn sc-btn-outline sc-icon-btn"
+                                                data-bs-toggle="tooltip"
+                                                title="@(doctor.IsActive ? SharedResource.DeactivateStaffTip : SharedResource.ActivateStaffTip)"
+                                                aria-label="@(doctor.IsActive ? SharedResource.DeactivateStaffTip : SharedResource.ActivateStaffTip)">
+                                            <i class="bi @(doctor.IsActive ? "bi-slash-circle text-danger" : "bi-check-circle text-success")"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
