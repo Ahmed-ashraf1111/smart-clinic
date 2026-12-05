@@ -42,6 +42,59 @@ namespace SmartClinic.Web.Data
                 }
 
                 await context.SaveChangesAsync();
+
+                // Demo appointments inside the last 7 days so the doctor dashboard chart is not empty
+                var chartDoctor = demoDoctors.FirstOrDefault(d => d.User!.Email == "dr.omar@demo.smartclinic.com");
+                var chartMarker = "demo-chart-data";
+
+                if (chartDoctor != null && !await context.Appointments.AnyAsync(a => a.PatientNotes == chartMarker))
+                {
+                    var chartPatients = new List<ApplicationUser>();
+                    foreach (var patientEmail in new[] { "patient.salma@demo.smartclinic.com", "patient.youssef@demo.smartclinic.com", "patient.hoda@demo.smartclinic.com" })
+                    {
+                        var chartPatient = await userManager.FindByEmailAsync(patientEmail);
+                        if (chartPatient != null)
+                        {
+                            chartPatients.Add(chartPatient);
+                        }
+                    }
+
+                    var chartClinic = await context.Clinics.FirstOrDefaultAsync(c => c.Name == "Nile Care Clinic");
+
+                    if (chartPatients.Count == 3 && chartClinic != null)
+                    {
+                        var chartToday = SmartClinic.Web.Helpers.CairoTime.Today;
+
+                        // Days back from today and start time of each demo appointment
+                        var chartSlots = new[]
+                        {
+                            new { DaysBack = 1, Start = new TimeOnly(10, 0) },
+                            new { DaysBack = 1, Start = new TimeOnly(11, 0) },
+                            new { DaysBack = 2, Start = new TimeOnly(10, 0) },
+                            new { DaysBack = 4, Start = new TimeOnly(10, 0) },
+                            new { DaysBack = 4, Start = new TimeOnly(10, 30) }
+                        };
+
+                        for (var i = 0; i < chartSlots.Length; i++)
+                        {
+                            context.Appointments.Add(new Appointment
+                            {
+                                PatientId = chartPatients[i % chartPatients.Count].Id,
+                                DoctorId = chartDoctor.Id,
+                                ClinicId = chartClinic.Id,
+                                AppointmentDate = chartToday.AddDays(-chartSlots[i].DaysBack),
+                                StartTime = chartSlots[i].Start,
+                                EndTime = chartSlots[i].Start.AddMinutes(30),
+                                ConsultationType = ConsultationType.InClinic,
+                                Price = 600m,
+                                Status = AppointmentStatus.Completed,
+                                PatientNotes = chartMarker
+                            });
+                        }
+
+                        await context.SaveChangesAsync();
+                    }
+                }
                 return;
             }
 
